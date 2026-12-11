@@ -784,6 +784,101 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
 @media(max-width:1400px) and (min-width:1001px){.brand i{margin:0 18px}.brand .w{width:118px}nav{gap:clamp(12px,1.5vw,22px)}}
 </style>
 
+<style id="perf-clean">
+/* ===== Lightweight layer: no shadows, no hover motion, no page-load animation ===== */
+html{scroll-behavior:auto!important}
+*,*::before,*::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+header{background:var(--bg)}
+.modal-overlay,.registration-overlay,.contact-popover{background:rgba(0,0,0,.6)}
+#projects .project-lock,#projects .project-card:hover .project-lock{filter:none!important}
+.card:hover,#overview .principle-card:hover,#projects .project-card:hover,.ab-domains a:hover,.hero-cta-solid:hover,.btn-solid:hover,.btn-outline:hover,.contact-header-btn:hover,.contact-send:hover,.q-opt:not(:disabled):hover{transform:none!important}
+.more:hover b,.hero-cta-solid:hover b,.btn-solid:hover b,.btn-outline:hover b,.dp-back:hover b,.person-card:hover .person-photo img{transform:none!important}
+/* Domains section keeps its original motion */
+.grid.domains-grid .domain-card{transition:border-color .25s,transform .25s!important}
+.grid.domains-grid .domain-card:hover{transform:translateY(-5px)!important}
+.grid.domains-grid .domain-thumb svg{transition:transform .4s cubic-bezier(.22,1,.36,1)!important}
+.grid.domains-grid .domain-card:hover .domain-thumb svg{transform:scale(1.06)!important}
+.grid.domains-grid .domain-arrow{opacity:0;transform:translateX(-6px);transition:opacity .25s ease,transform .25s ease!important}
+.grid.domains-grid .domain-card:hover .domain-arrow,.grid.domains-grid .domain-card:focus-visible .domain-arrow{opacity:1;transform:none!important}
+#tr{transition:opacity .35s!important}
+.brand:after,#projects .project-card:after{display:none!important}
+#home .interaction-grid{display:none}
+
+/* ===== Domains keep their motion: detail blocks rise in, the drawing assembles ===== */
+@keyframes dpRise{from{transform:translateY(12px)}to{transform:none}}
+#domainPage .dp-block,#domainPage .dp-offer,#domainPage .dp-pipe,#domainPage .dp-svc{animation:dpRise .45s ease both!important;animation-delay:calc(var(--d,0) * 60ms)!important}
+@media(prefers-reduced-motion:reduce){#domainPage *{animation:none!important}}
+
+/* ===== About: polished Vision / Mission headings ===== */
+#about .vision-label,#about .mission-label{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+#about .vision-label::before,#about .mission-label::before{content:"";width:34px;height:2px;background:currentColor;flex:none}
+#about .vision-panel .vision-label,#about .vision-panel .vision-label b,#about .vision-panel .vision-label i{color:var(--bg)}
+#about .vision-panel .vision-label b{font-weight:700}
+#about .vision-panel .vision-label i{font-style:normal;font-weight:500}
+#about .mission-list .mission-label b{color:var(--ink);font-weight:700}
+#about .mission-list .mission-label,#about .mission-list .mission-label i{color:var(--ink)}
+#about .mission-list .mission-label i{font-style:normal;font-weight:500}
+#about .mission-list .mission-label{display:flex}
+#about .vision-label i::before,#about .mission-label i::before{content:"\2013";margin-right:14px;opacity:.6}
+
+#about .vision-panel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#about .vision-panel:after{display:none}
+#about .vision-panel h3{color:var(--bg)}
+#about .vision-panel p{color:var(--bg);opacity:.78}
+#about .vision-panel .vision-index{color:var(--bg);opacity:.6}
+#about .vision-art path,#about .vision-art circle,#about .vision-art rect,#about .vision-art line{stroke:var(--bg)}
+#about .vision-art .accent{stroke:var(--bg);stroke-width:2}
+#about .vision-art .node{fill:var(--ink);stroke:var(--bg)}
+#about .vision-art text{fill:var(--bg);stroke:var(--ink)}
+#about .vision-art .sub{fill:var(--bg);opacity:.7}
+
+/* ===== People: founder feature + co-founder row ===== */
+.grid.people-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.person-card:first-child{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.person-card:first-child .person-photo{width:min(34%,340px);aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:1px solid var(--line);flex:none}
+.person-card:first-child .person-info{justify-content:center;padding:clamp(24px,4vw,48px)}
+.person-card:first-child h3{font-size:clamp(22px,2.6vw,32px);margin-bottom:8px}
+.person-card:first-child .person-role{font-size:14px}
+.person-bio{font-size:15px;line-height:1.7;color:var(--text);max-width:520px;margin-top:16px}
+.person-lead{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:12px}
+.person-card:not(:first-child) .person-info{border-top:0}
+@media(max-width:1000px){.grid.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.person-card:first-child{flex-direction:column}.person-card:first-child .person-photo{width:100%;min-height:0;aspect-ratio:4/4;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.grid.people-grid{grid-template-columns:1fr}}
+
+/* ===== Domain detail page additions ===== */
+.dp-sub{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px}
+.dp-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dp-split .dp-block p{margin-bottom:0}
+.dp-rules{list-style:none;display:grid;gap:14px}
+.dp-rules li{font-size:14px;color:var(--muted);line-height:1.6}
+.dp-rules b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.dp-steps.six{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}
+.dp-steps.six li em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+.dp-steps.six span{font-size:14px}
+@media(max-width:960px){.dp-split{grid-template-columns:1fr}.dp-steps.six{grid-template-columns:1fr;row-gap:0}}
+
+/* ===== Lab: domain challenges ===== */
+#labTabs,#dcTabs{scroll-margin-top:calc(var(--head) + 16px)}
+.lc{border:1px solid var(--line);background:var(--card);padding:clamp(22px,3vw,34px);margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.lc h3{color:var(--ink);font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:6px 0 8px}
+.lc-k{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lc-b{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:18px}
+.lc-list{list-style:none;display:grid;gap:10px}
+.lc-list label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.5;color:var(--ink)}
+.lc-list input{accent-color:var(--accent);margin-top:4px;flex:none}
+.lc-prog{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.lc-bar{height:6px;background:var(--line);margin:8px 0 20px}
+.lc-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.lc .q-text{margin-top:12px}
+@media(max-width:860px){.lc{grid-template-columns:1fr}}
+
+/* ===== FAQ groups ===== */
+#faq .faq-group{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:38px 0 0;padding-bottom:12px}
+#faq .faq-group:first-child{margin-top:0}
+#faq .faq-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:34px}
+</style>
+
 <svg style="display:none"><symbol id="mark" viewBox="0 0 366.6 438.9"><path fill="currentColor" fill-rule="evenodd" d="M211.5 151.4L209.9 150.1L85.8 149.9L82.8 152.2L81.1 157.0L81.5 174.2L83.4 175.4L188.2 175.0L206.2 157.8ZM73.8 94.1L105.9 125.0L204.8 125.2L231.8 151.4L196.2 187.2L118.0 187.9L74.2 232.4L74.4 276.4L113.9 239.9L146.2 208.4L147.5 205.9L147.8 200.0L148.6 199.4L216.0 261.5L251.1 262.0L366.6 349.5L247.1 236.8L241.6 234.4L211.1 208.1L211.9 207.0L222.0 206.6L277.2 151.9L274.1 147.9L217.8 94.1ZM57.2 0.0L51.4 90.6L26.5 111.9L0.0 136.8L48.5 112.8L49.6 113.4L50.6 281.9L57.2 438.9L63.6 235.9L63.9 188.6L62.2 93.1Z"/></symbol><symbol id="word" viewBox="0 0 706.5 46.5"><path fill="currentColor" fill-rule="evenodd" d="M650.1 8.4L650.0 20.2L658.5 27.6L692.1 27.6L695.6 30.6L695.4 34.2L692.0 37.0L650.5 37.0L650.4 46.4L697.8 46.4L706.2 38.5L706.5 26.0L698.6 18.8L665.4 18.5L661.9 16.5L660.9 14.9L661.5 11.8L664.6 9.6L705.2 9.6L706.2 8.1L705.8 0.4L658.8 0.1ZM565.4 0.1L564.2 1.5L564.2 45.2L565.1 46.4L574.4 46.4L575.6 45.2L575.6 1.2L574.5 0.1ZM503.6 0.5L503.4 8.8L504.2 9.6L523.9 10.1L524.0 45.4L524.9 46.5L534.9 46.1L535.5 10.5L536.6 9.6L555.5 9.6L556.4 8.4L556.2 0.8ZM372.6 1.0L369.2 8.5L370.0 9.8L415.5 9.6L417.9 11.6L418.9 14.8L417.0 17.4L414.2 18.5L365.8 18.9L358.4 36.5L359.9 46.1L366.9 45.9L373.2 29.5L375.0 27.8L394.6 27.9L417.8 46.2L432.4 46.0L412.2 28.8L413.2 27.8L421.4 27.4L429.8 18.9L429.6 8.9L421.1 0.6L373.9 0.1ZM641.5 0.4L593.8 0.5L585.0 9.5L585.1 37.6L594.5 46.4L641.1 46.2L641.6 37.6L640.8 37.0L599.1 36.5L595.6 32.6L595.6 13.6L599.6 9.6L641.2 9.5ZM438.2 9.5L438.2 37.1L447.8 46.4L487.1 46.4L496.8 37.2L496.8 9.6L487.4 0.1L447.9 0.1ZM449.1 13.2L452.9 9.6L481.9 9.9L486.0 14.6L485.6 33.5L481.6 36.9L452.4 36.6L448.9 32.6ZM352.9 0.8L348.0 0.0L297.9 0.4L297.6 45.9L352.4 46.1L352.9 37.6L352.0 37.0L310.1 37.0L308.8 35.6L308.9 28.6L309.9 27.6L343.2 27.6L350.4 18.8L310.4 18.5L308.9 17.4L308.9 10.6L310.0 9.6L352.1 9.5L352.9 8.2ZM288.4 8.5L279.4 0.2L228.9 0.4L228.5 8.6L229.4 9.6L274.4 9.5L277.4 12.9L277.8 14.8L274.1 18.5L228.9 18.8L228.6 45.9L239.2 45.9L239.6 29.0L240.9 27.9L280.1 27.5L288.4 20.0ZM147.4 45.2L147.8 46.4L160.4 46.1L183.6 13.5L185.0 12.9L208.5 46.0L221.9 45.8L191.1 1.4L189.4 0.0L180.4 0.0L178.6 0.8ZM83.8 0.8L84.1 46.1L139.0 46.0L139.4 37.6L138.4 36.9L96.1 37.0L95.0 35.9L95.1 29.0L96.2 27.6L129.4 27.6L136.2 19.6L135.6 18.5L96.5 18.5L95.1 17.1L95.8 9.8L138.4 9.6L139.5 8.6L139.0 0.2ZM0.0 37.6L0.9 45.8L8.2 46.2L17.2 27.8L36.4 27.6L60.9 46.2L74.9 46.2L75.0 45.1L54.9 28.6L55.6 27.8L63.4 27.4L71.6 20.4L71.9 9.0L65.1 2.0L62.1 0.1L16.8 0.2L12.9 8.0L13.2 9.6L58.0 9.6L60.9 12.5L61.4 15.1L57.5 18.5L8.8 18.6Z"/></symbol></svg>
 
 <header>
@@ -810,7 +905,6 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
 
 <main>
 <section id="home">
-  <canvas class="interaction-grid" id="interactionGrid" aria-hidden="true"></canvas>
   <div class="art" aria-hidden="true">
     <!-- coordinates match the original 1600x640 design + orbital telemetry ring -->
     <svg class="lines" viewBox="930 0 670 640">
@@ -882,7 +976,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
     <div class="vision-layout">
       <article class="vision-panel">
         <div>
-          <span class="vision-label">Our vision / The bigger picture</span>
+          <span class="vision-label"><b>Our Vision</b><i>The Big Picture</i></span>
           <h3>To shape what comes next.</h3>
           <p>To grow into a recognised name in engineering, innovation and learning — creating meaningful solutions, nurturing capable people and building work that makes a lasting difference.</p>
         </div>
@@ -913,7 +1007,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <span class="vision-index">LOOK AHEAD &nbsp; / &nbsp; THINK BIGGER</span>
       </article>
       <div class="mission-list">
-        <span class="mission-label">Our mission / What guides us</span>
+        <span class="mission-label"><b>Our Mission</b><i>What Guides Us</i></span>
         <article class="mission-row"><span class="mission-number">01</span><div><h4>Build with purpose</h4><p>Develop practical ideas and solutions that respond to real needs, and learn from every attempt.</p></div></article>
         <article class="mission-row"><span class="mission-number">02</span><div><h4>Grow together</h4><p>Create an environment where people can learn, take responsibility, lead and be recognised for their contributions.</p></div></article>
         <article class="mission-row"><span class="mission-number">03</span><div><h4>Make knowledge accessible</h4><p>Share skills, experience and learning opportunities so more students can take their first step into engineering.</p></div></article>
@@ -938,7 +1032,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <div class="person-info">
           <span class="person-num">01</span>
           <h3>K. Hemanth</h3>
-          <p class="person-role">Founder and Proprietor</p>
+          <p class="person-role">Founder and Proprietor</p><p class="person-bio">Sets the vision and leads strategy for Reaperotics, and leads the UAV and drone domain.</p>
         </div>
       </article>
 
@@ -951,7 +1045,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <div class="person-info">
           <span class="person-num">02</span>
           <h3>Ommi Reshma</h3>
-          <p class="person-role">Co-Founder</p>
+          <p class="person-role">Co-Founder</p><p class="person-lead">Leads Robotics</p>
         </div>
       </article>
 
@@ -964,7 +1058,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <div class="person-info">
           <span class="person-num">03</span>
           <h3>P. Manohar</h3>
-          <p class="person-role">Co-Founder</p>
+          <p class="person-role">Co-Founder</p><p class="person-lead">Leads Embedded Systems</p>
         </div>
       </article>
 
@@ -977,7 +1071,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <div class="person-info">
           <span class="person-num">04</span>
           <h3>S. Karthik</h3>
-          <p class="person-role">Co-Founder</p>
+          <p class="person-role">Co-Founder</p><p class="person-lead">Leads Computer Vision</p>
         </div>
       </article>
 
@@ -990,7 +1084,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <div class="person-info">
           <span class="person-num">05</span>
           <h3>K. Syam</h3>
-          <p class="person-role">Co-Founder</p>
+          <p class="person-role">Co-Founder</p><p class="person-lead">Leads CAD and Simulation</p>
         </div>
       </article>
     </div>
@@ -1376,6 +1470,7 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
     <h2>Questions, answered.</h2>
     <p class="intro">A few things you might want to know before getting in touch.</p>
     <div class="faq-list">
+      <h3 class="faq-group">About Reaperotics</h3>
       <details class="faq-item">
         <summary>What is Reaperotics?</summary>
         <p>Reaperotics is a multidisciplinary engineering collective working across robotics, UAV systems, wireless communication, embedded systems, CAD and AI.</p>
@@ -1384,6 +1479,42 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <summary>What technical domains can I explore?</summary>
         <p>You can explore UAV and Drones, Robotics, Embedded Systems, Wireless Communication, VLSI and Electronics, CAD and Simulation, AI and Software, and Enterprise Tools. Select any domain card to learn more.</p>
       </details>
+
+      <h3 class="faq-group">Services and requests</h3>
+      <details class="faq-item">
+        <summary>What services does Reaperotics provide?</summary>
+        <p>Across our eight domains we design, build, simulate and test engineering projects. Examples include drone builds and mission planning, robot and automation prototypes, embedded firmware and IoT devices, radio link design, digital design and verification, CAD and stress analysis, computer vision tools, and business-process mapping. Each domain page lists the services for that domain.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How can someone request a particular service?</summary>
+        <p>Open the <a href="#domains">domain</a> that fits your need and select Request for Service. Fill in the form with a short description of what you want, and our team will get in touch. You can also email <a href="mailto:reaperotics@gmail.com">reaperotics@gmail.com</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does the service request process work?</summary>
+        <p>You submit the request form. We review it, contact you to clear up anything unclear, and agree the scope and timeline with you. Work then moves through design, build, testing and delivery. Nothing starts until the scope is agreed.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What should I include in my request?</summary>
+        <p>Describe what you want to build or solve, where it will be used, and any limits on size, budget or deadline. Mention anything you have already tried. A few clear sentences are enough to start.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do we handle client requirements?</summary>
+        <p>Requirements are written down, confirmed with you in plain language, and then used as the checklist for testing. If something changes, we discuss it with you and record the change before work continues.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is our delivery process?</summary>
+        <p>Every project follows six stages: understand, scope, design, build, test and deliver. You see progress at milestones, and the final hand-over includes the files, documentation and a walkthrough of how everything works.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What can clients expect from working with us?</summary>
+        <p>Clear communication, ideas tested in simulation before hardware where possible, documentation, editable files, and honest reporting of what works and what does not. We are a student-founded team, so we agree scope and timelines carefully with you at the start.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How long will my project take?</summary>
+        <p>It depends on the scope. After we review your request, we share an estimate before any work begins.</p>
+      </details>
+
+      <h3 class="faq-group">Internships</h3>
       <details class="faq-item">
         <summary>Does Reaperotics offer internships?</summary>
         <p>Yes. Reaperotics lists hands-on engineering internship programmes. Visit the Internships section for programme details.</p>
@@ -1400,11 +1531,14 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         <summary>Do I need prior experience to get in touch?</summary>
         <p>Tell us about your interests and current experience in the registration form or contact us directly. The team can guide you on the relevant domain and next steps.</p>
       </details>
+
+      <h3 class="faq-group">Contact</h3>
       <details class="faq-item">
         <summary>How can I contact Reaperotics?</summary>
         <p>Use the contact details at the bottom of this page or email <a href="mailto:reaperotics@gmail.com">reaperotics@gmail.com</a>.</p>
       </details>
     </div>
+    <div class="faq-cta"><button class="btn-solid" type="button" data-request="">Request for Service <b>&rarr;</b></button><a class="btn-outline" href="#contact">Contact us <b>&rarr;</b></a></div>
   </div>
 </section>
 
@@ -1435,9 +1569,13 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
   <div class="wrap reveal">
     <p class="eyebrow">lab</p>
     <h2>The Lab</h2>
-    <p class="intro">A workbench of 15 calculators for electronics, embedded systems, drones, robotics and wireless. Change a number and the answer updates instantly. Each tool shows the formula behind it.</p>
+    <p class="intro">A workbench of 27 calculators and a challenge for each of our eight domains. Change a number and the answer updates instantly, and every tool shows the formula behind it.</p>
     <div class="lab-tabs" id="labTabs" role="group" aria-label="Filter tools"></div>
     <div class="lab-grid" id="labGrid"></div>
+    <div class="ab-sec" id="labDomain"><p class="ab-h">Domain challenges</p>
+      <p class="lab-d" style="margin-bottom:16px">Pick a domain, tick off its bench exercises and test yourself with a short quiz.</p>
+      <div class="lab-tabs" id="dcTabs" style="margin-top:0" role="group" aria-label="Choose a domain"></div>
+      <div class="lc" id="dcPanel"></div></div>
     <div class="ab-sec"><p class="ab-h">Good habits on the bench</p>
       <div class="ab-org three">
         <div><b>Simulate first</b><p>Test in simulation before touching hardware. Crashes cost nothing there.</p></div>
@@ -1653,6 +1791,42 @@ nav .ddp a:hover{background:var(--card);color:var(--ink)}
         We will contact you with the next steps.
         <span></span>
       </div>
+    </form>
+  </div>
+</div>
+
+<!-- SERVICE REQUEST POPUP -->
+<div class="registration-overlay" id="requestOverlay" role="dialog" aria-modal="true" aria-labelledby="reqHeading">
+  <div class="registration-modal">
+    <button class="registration-close" id="closeRequest" type="button" aria-label="Close">&times;</button>
+    <h2 id="reqHeading">REQUEST FOR SERVICE</h2>
+    <p class="registration-subtitle">Describe what you need and we will get back to you with next steps.</p>
+    <form id="requestForm">
+      <label for="rqName">Full name *</label>
+      <input id="rqName" type="text" name="fullName" placeholder="Your full name" autocomplete="name" required>
+      <div class="registration-row">
+        <div><label for="rqEmail">Email address *</label><input id="rqEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required></div>
+        <div><label for="rqPhone">Phone / WhatsApp *</label><input id="rqPhone" type="tel" name="phone" placeholder="+91 XXXXX XXXXX" pattern="[+]?[0-9\s()-]{10,18}" autocomplete="tel" required></div>
+      </div>
+      <label for="rqOrg">Organisation <span>(Optional)</span></label>
+      <input id="rqOrg" type="text" name="organisation" placeholder="Company, college or team">
+      <div class="registration-row">
+        <div><label for="rqDomain">Domain *</label><select id="rqDomain" name="domain" required></select></div>
+        <div><label for="rqService">Service</label><select id="rqService" name="service"></select></div>
+      </div>
+      <div class="registration-row">
+        <div><label for="rqTime">When do you need it?</label><select id="rqTime" name="timeline"><option>As soon as possible</option><option>Within 1 month</option><option>1 to 3 months</option><option>Flexible</option></select></div>
+        <div><label for="rqBudget">Budget <span>(Optional)</span></label><input id="rqBudget" type="text" name="budget" placeholder="Approximate range"></div>
+      </div>
+      <label for="rqMsg">Your requirements *</label>
+      <textarea id="rqMsg" name="requirements" rows="4" placeholder="What do you want to build or solve? Where will it be used? Any size, budget or deadline limits?" required></textarea>
+      <label class="registration-consent">
+        <input type="checkbox" name="consent" required>
+        <span>I agree to be contacted by REAPEROTICS about this request.</span>
+      </label>
+      <button type="submit" class="registration-submit" id="requestSubmit">SEND REQUEST <span>&rarr;</span></button>
+      <p class="registration-status" id="requestStatus" aria-live="polite"></p>
+      <div class="registration-footer"><span></span>We will reply with the next steps.<span></span></div>
     </form>
   </div>
 </div>
@@ -1873,6 +2047,87 @@ registrationForm.addEventListener('submit',async function(event){
   }
 });
 
+/* ===== Domain services, delivery and process (shown on each domain page) ===== */
+var SVC={
+ uav:{solutions:'Custom-built drones, tuned flight controllers and planned autonomous missions for mapping, inspection and monitoring.',
+  value:'Your mission is flown in simulation before the aircraft leaves the ground, which cuts risk, rework and wasted flight time.',
+  services:[['Custom drone design and build','Airframe, motors, ESCs, battery and payload chosen around your weight, range and flight-time needs.'],['Flight controller setup and tuning','PX4 or ArduPilot configured, calibrated and tuned for stable, predictable flight.'],['Autonomous mission planning','Waypoint, survey and inspection missions planned and tested in QGroundControl.'],['Simulation and failure testing','Missions and failsafes rehearsed in Gazebo SITL before any real flight.'],['Aerial data collection planning','Altitude, overlap and camera settings worked out for mapping and inspection jobs.']],
+  deliver:['Bill of materials with sourcing notes','Wiring diagram and configured parameter files','Simulation logs and a test report','Build, flight and safety documentation'],
+  steps:['We discuss what the aircraft must carry, how far and how long it must fly, and where it will operate.','Requirements are written up with weight, range and payload targets, and a plan with milestones.','Airframe and component choices are modelled in FreeCAD and checked with flight-time estimates.','The flight stack is set up, sensors are calibrated and the mission plan is prepared.','Missions run in Gazebo SITL, with failsafe and low-battery cases tried on purpose.','Files, documentation and a walkthrough are handed over, with help while you start flying.']},
+ robotics:{solutions:'Robots, arms and automation prototypes, from the mechanism to the software that drives it.',
+  value:'Behaviour is proven in simulation first, so the hardware build is shorter and cheaper to correct.',
+  services:[['Mobile robot and rover design','Chassis, drive system, sensors and controller chosen for your terrain and payload.'],['Robot arm and mechanism design','Links, joints and grippers modelled and sized for the reach and load you need.'],['ROS 2 software and control','Nodes, drivers and motion control written and organised in ROS 2.'],['Navigation and mapping','SLAM and Nav2 set up so a robot can map a space and move through it.'],['Simulation of your robot','A URDF model and Gazebo world built so behaviour is tested before hardware.']],
+  deliver:['URDF model and simulation world','ROS 2 packages with a README','Mechanical drawings and parts list','Test results and a demo recording'],
+  steps:['We learn the task, the environment and what the robot must do each day.','Targets for speed, payload, reach and accuracy are agreed, with milestones.','The mechanism and URDF model are drawn, with motor and gear sizing checked.','ROS 2 packages, control code and sensor drivers are written and connected.','The robot is run in Gazebo, then tested for repeatability and edge cases.','Code, models, drawings and a demo are handed over with a short walkthrough.']},
+ embedded:{solutions:'Working device prototypes: the firmware, the circuit and the connection to the cloud.',
+  value:'You get a documented prototype that another engineer can pick up, not a one-off that only works on our bench.',
+  services:[['Custom firmware development','Clean, documented firmware for microcontrollers and Raspberry Pi projects.'],['Sensor and actuator integration','Sensors, motors and displays wired up and read reliably over I2C, SPI and UART.'],['RTOS-based design','Tasks, timing and priorities structured so the device responds on time.'],['IoT connectivity','Devices that report data over Wi-Fi using MQTT to a dashboard.'],['Prototyping and circuit design','Circuits tried in Wokwi and on a breadboard, then drawn up as a schematic.']],
+  deliver:['Firmware source with build instructions','Schematic and wiring diagram','Pin map and test log','Short user and maintenance guide'],
+  steps:['We find out what the device must sense, control and report, and its power limits.','Inputs, outputs, pins, power budget and a feature list are agreed.','Circuit and firmware architecture are drawn, and the circuit is tried in Wokwi.','Firmware is written in PlatformIO and tested on the hardware step by step.','Timing, power use and failure cases such as a lost signal are checked.','Source code, schematic and guide are handed over with a demonstration.']},
+ wireless:{solutions:'Link designs, signal analysis and network simulations that show what will work before you deploy.',
+  value:'Numbers, captures and simulations back each recommendation, so you decide with evidence rather than guesswork.',
+  services:[['Radio link design','Frequency, antenna and range planned from a link budget.'],['SDR experiments and signal capture','Signals received, decoded and analysed with software-defined radio and GNU Radio.'],['Network and protocol analysis','Traffic inspected in Wireshark to find where a link or protocol is failing.'],['Wireless network simulation','Networks modelled in ns-3 to test coverage, load and latency.'],['Antenna and range guidance','Practical advice on antenna type, size and placement for your site.']],
+  deliver:['Link budget sheet','Captured signal files and analysis notes','Simulation scripts and result plots','Recommendations report'],
+  steps:['We learn the distance, environment, data rate and devices involved.','Targets for range, throughput and reliability are agreed.','A link budget is built and antenna and frequency options are compared.','Captures and simulations are set up in GNU Radio, Wireshark or ns-3.','Results are compared with the targets and weak points are investigated.','Reports, scripts and recommendations are handed over and explained.']},
+ vlsi:{solutions:'Digital designs, verification and early-stage chip flow runs, built with open-source tools.',
+  value:'Open-source tools mean no licence cost, and every design arrives with its tests so you can re-run them yourself.',
+  services:[['Digital design in Verilog','Modules and small systems written as clean, synthesisable RTL.'],['Verification and testbenches','Designs tested with cocotb so bugs are found before synthesis.'],['Synthesis and timing analysis','Designs mapped with Yosys and checked with OpenSTA.'],['RTL-to-layout flow','Small designs taken through OpenLane on sky130 toward a GDSII layout.'],['Practical electronics design','Analog and digital circuits designed, simulated and prepared for building.']],
+  deliver:['RTL source and testbenches','Synthesis and timing reports','Layout run results','Circuit schematics with notes'],
+  steps:['We learn the function the design must perform and its speed and size limits.','Interfaces, clock targets and test cases are written down.','The design is written in Verilog with a clear block structure.','Testbenches are written in cocotb and the design is fixed until they pass.','Yosys and OpenSTA reports are checked, and the flow is run through OpenLane.','Source, tests and reports are handed over with a walkthrough of the results.']},
+ cad:{solutions:'Parts, enclosures and boards that are modelled, checked for strength and ready to manufacture.',
+  value:'Stress is checked on screen before you spend on material, and you receive editable files rather than locked drawings.',
+  services:[['Parametric part and assembly design','Models built in FreeCAD so dimensions can change and the design updates.'],['Strength and stress analysis','CalculiX FEM checks showing where a part bends or may fail.'],['Enclosure and bracket design','Housings, mounts and brackets sized for your electronics or mechanism.'],['PCB design','Boards drawn in KiCad with a clear schematic and layout.'],['Rendering and presentation','Blender renders and exploded views for demos, reports and proposals.']],
+  deliver:['Editable CAD files','Drawings with dimensions','Analysis report with stress plots','Renders and a print-ready export where needed'],
+  steps:['We learn what the part must do, carry and fit into.','Dimensions, loads, materials and the manufacturing method are agreed.','A parametric model is built and reviewed with you.','The mesh and loads are set up in CalculiX and the design is refined.','Results are compared with a safety factor and the fit is checked.','Files, drawings and the analysis report are handed over.']},
+ ai:{solutions:'Vision and data tools, from a trained detector to a demo you can open in a browser.',
+  value:'Accuracy is measured and reported honestly, so you know where the model works and where it does not.',
+  services:[['Object detection and tracking','Models using YOLO and OpenCV to find and follow objects in images and video.'],['Custom model training','PyTorch models trained on your images, with accuracy measured and reported.'],['Image and video processing','OpenCV pipelines for measuring, counting and inspecting.'],['Demo apps and dashboards','Gradio and Hugging Face Spaces demos you can share with a link.'],['Data tools and web utilities','Small web tools and data systems that collect and present your data.']],
+  deliver:['Trained model and weights','Source code with setup steps','Accuracy report with precision and recall','Hosted demo or a runnable app'],
+  steps:['We learn what must be detected or measured, and in what conditions.','Success measures, data needs and the deployment target are agreed.','Data is collected, labelled and prepared with you.','Models are trained in PyTorch and the pipeline is built around them.','Precision, recall and failure cases are measured on unseen images.','Model, code and a working demo are handed over with usage notes.']},
+ enterprise:{solutions:'Process maps, workflow designs and training for teams adopting business systems.',
+  value:'You get clear documentation of how work should flow, which keeps later system changes cheaper.',
+  services:[['SAP and ERP learning support','Guided understanding of SAP modules and how they fit together.'],['Business-process mapping','Order-to-cash and procure-to-pay flows drawn out step by step.'],['Workflow and data design','Forms, approvals and data fields arranged so teams work from one record.'],['Integration planning','How systems exchange data, planned before anything is built.'],['Reports and dashboards','Simple views of stock, sales and finance numbers.']],
+  deliver:['Process maps','Requirements and data documents','Prototype workflows or dashboards','Training notes for your team'],
+  steps:['We learn how your teams work today and where time is lost.','Processes in scope, users and the outcomes you need are agreed.','Current and proposed flows are drawn and reviewed with you.','Workflows, forms and reports are prototyped.','The prototype is tried with sample data and your feedback.','Documents, prototypes and training notes are handed over.']}
+};
+
+/* ===== Request for Service popup ===== */
+(function(){
+  var ov=document.getElementById('requestOverlay'),form=document.getElementById('requestForm'),
+      dSel=document.getElementById('rqDomain'),sSel=document.getElementById('rqService'),
+      st=document.getElementById('requestStatus'),btn=document.getElementById('requestSubmit');
+  var KEYS=Object.keys(DOMAIN_DATA);
+  dSel.innerHTML=KEYS.map(function(k){return '<option value="'+k+'">'+DOMAIN_DATA[k].title+'</option>'}).join('')+'<option value="">Not sure yet</option>';
+  function fillServices(){
+    var k=dSel.value,list=(SVC[k]?SVC[k].services:[]).map(function(s){return s[0]});
+    sSel.innerHTML=list.map(function(t){return '<option>'+t+'</option>'}).join('')+'<option>Something else</option>';
+  }
+  dSel.addEventListener('change',fillServices);
+  window.openRequest=function(key){
+    if(typeof closeDomainStudio==='function')closeDomainStudio();
+    dSel.value=SVC[key]?key:'';fillServices();st.textContent='';
+    ov.classList.add('active');document.body.style.overflow='hidden';
+    document.getElementById('rqName').focus({preventScroll:true});
+  };
+  function close(){ov.classList.remove('active');document.body.style.overflow=''}
+  document.getElementById('closeRequest').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('active'))close()});
+  document.addEventListener('click',function(e){var r=e.target.closest('[data-request]');if(r){e.preventDefault();openRequest(r.getAttribute('data-request'))}});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();if(!form.reportValidity())return;
+    var data=Object.fromEntries(new FormData(form).entries());
+    data.domain=DOMAIN_DATA[dSel.value]?DOMAIN_DATA[dSel.value].title:'Not sure yet';
+    data.formType='Service Request';data.consent=form.elements.consent.checked;data.submittedAt=new Date().toISOString();
+    btn.disabled=true;btn.textContent='SENDING...';st.textContent='';
+    try{
+      await fetch('https://script.google.com/macros/s/AKfycbyFD0uoxyFypV6LvHAxRbX6gbYnPKKlR6HzdPWAsypIsnDwqkquCAAbNd6oHBP4vEbbgA/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+      st.textContent='Your request has been sent. We will be in touch soon.';st.style.color='#26733b';form.reset();dSel.value='';fillServices();
+    }catch(err){st.textContent='Unable to send your request. Please try again or email reaperotics@gmail.com.';st.style.color='#b00020'}
+    finally{btn.disabled=false;btn.innerHTML='SEND REQUEST <span>&rarr;</span>'}
+  });
+})();
+
 /* Quick contact popup preview interactions */
 (function(){
   var popup=document.getElementById('contactPopup');
@@ -1909,67 +2164,6 @@ registrationForm.addEventListener('submit',async function(event){
     feedback.textContent='Opening your email app to send this message…';
     window.location.href='mailto:reaperotics@gmail.com?subject='+subject+'&body='+body;
   });
-})();
-
-
-/* Reaperotics tactile interactions */
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine=window.matchMedia&&window.matchMedia('(pointer: fine)').matches;
-  var magneticTargets=document.querySelectorAll('.contact-header-btn,.hero-cta-solid,.btn-solid,.btn-outline');
-  if(fine&&!reduce){
-    magneticTargets.forEach(function(el){
-      el.classList.add('magnetic');
-      el.addEventListener('pointermove',function(e){
-        var r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
-        el.style.transform='translate('+ (x*9).toFixed(1)+'px,'+(y*7).toFixed(1)+'px)';
-      });
-      el.addEventListener('pointerleave',function(){el.style.transform=''});
-    });
-    document.querySelectorAll('#projects .project-card').forEach(function(card){
-      card.addEventListener('pointermove',function(e){
-        var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-        var ry=(x-.5)*5,rx=(.5-y)*4;
-        card.style.transform='perspective(900px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-3px)';
-      });
-      card.addEventListener('pointerleave',function(){card.style.transform=''});
-    });
-  }
-  /* Small click ripple: feedback only, never blocks the control. */
-  document.addEventListener('click',function(e){
-    if(reduce)return;
-    var target=e.target.closest('a,button,.domain-card,.project-card');
-    if(!target)return;
-    var r=target.getBoundingClientRect(),dot=document.createElement('span');
-    dot.className='interaction-ripple';
-    var pos=getComputedStyle(target).position;
-    if(pos==='static')target.style.position='relative';
-    target.style.overflow='hidden';
-    dot.style.left=(e.clientX-r.left)+'px';dot.style.top=(e.clientY-r.top)+'px';
-    target.appendChild(dot);setTimeout(function(){dot.remove()},700);
-  },true);
-  /* Cursor-responsive technical grid in the hero. */
-  var canvas=document.getElementById('interactionGrid');
-  if(canvas&&!reduce&&fine){
-    var ctx=canvas.getContext('2d'),w=0,h=0,dpr=1,points=[],mouse={x:-1000,y:-1000};
-    function resize(){
-      var r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.6);w=r.width;h=r.height;
-      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-      points=[];var gap=58,cols=Math.ceil(w/gap),rows=Math.ceil(h/gap);
-      for(var y=0;y<=rows;y++)for(var x=0;x<=cols;x++)points.push({x:x*gap,y:y*gap});
-    }
-    function move(e){var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top}
-    function draw(){
-      ctx.clearRect(0,0,w,h);var near=[];
-      points.forEach(function(p){var dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy),a=d<150?(1-d/150)*.65:.10;
-        ctx.beginPath();ctx.arc(p.x,p.y,d<150?1.6:1,0,Math.PI*2);ctx.fillStyle='rgba(190,195,205,'+a+')';ctx.fill();if(d<150)near.push({p:p,d:d});
-      });
-      near.forEach(function(n){ctx.beginPath();ctx.moveTo(n.p.x,n.p.y);ctx.lineTo(mouse.x,mouse.y);ctx.strokeStyle='rgba(210,215,225,'+((1-n.d/150)*.13)+')';ctx.lineWidth=1;ctx.stroke()});
-      requestAnimationFrame(draw);
-    }
-    canvas.parentElement.addEventListener('pointermove',move);canvas.parentElement.addEventListener('pointerleave',function(){mouse.x=-1000;mouse.y=-1000});
-    window.addEventListener('resize',resize);resize();draw();
-  }
 })();
 
 
@@ -2276,10 +2470,10 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
   var topLinks=[].slice.call(nav.querySelectorAll(':scope>a,:scope>.dd>a'));
 
   /* ---------- Shared builders ---------- */
-  function artFor(key,target,uid){
+  function artFor(key,target,uid,mode){
     target.innerHTML=SCENES[key].svg(uid);
     var svg=target.firstChild;
-    if(reduce)showLabelsStatic(svg);else playScene(key,svg,'idle');
+    if(reduce||mode==='static')showLabelsStatic(svg);else playScene(key,svg,mode||'idle');
   }
   function chipsFor(key){return (TOOLS[key]||[]).map(function(t){return '<span>'+t+'</span>'}).join('')}
   function flowFor(key,title){
@@ -2301,21 +2495,37 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
   }
 
   /* ---------- Domain page ---------- */
+  var PSTEPS=['Understand','Scope','Design','Build','Test','Deliver'];
+  var HOWWE=[['Simulation first','Ideas are tested on screen before hardware or spend.'],['Milestone reviews','You see progress and approve each stage.'],['Open formats','Files you can open and edit without us.'],['Clear documentation','So anyone can maintain what we hand over.']];
   function renderDomain(key){
-    var d=DOMAIN_DATA[key],i=KEYS.indexOf(key),n=KEYS.length,pK=KEYS[(i+n-1)%n],nK=KEYS[(i+1)%n];
+    var d=DOMAIN_DATA[key],S=SVC[key],i=KEYS.indexOf(key),n=KEYS.length,pK=KEYS[(i+n-1)%n],nK=KEYS[(i+1)%n];
     var focus=d.overview.replace(/\.$/,'').replace(/,\s*and\s+/,', ').split(/,\s*/).map(cap);
+    var tools=(TOOLS[key]||[]).join(', ');
+    var client=[['Solutions we build',S.solutions],['What you receive',S.deliver.join('; ')+'.'],['Practical value',S.value],[key==='enterprise'?'Tools we work with':'Toolchain with no licence fees',key==='enterprise'?tools+'.':tools+'. Open-source tools, so there is nothing extra for you to buy.']];
+    var learn=offers(key);
     document.getElementById('dpBody').innerHTML=
       '<div class="dp-head"><div>'+
         '<p class="eyebrow">'+d.num.replace('/','&nbsp;/&nbsp;')+'</p><h2>'+d.title+'</h2><p class="intro">'+d.overview+'</p>'+
-        '<div class="dp-actions"><button class="btn-solid" type="button" data-join="'+d.formValue+'">Register for this domain <b>&rarr;</b></button>'+
+        '<div class="dp-actions"><button class="btn-solid" type="button" data-request="'+key+'">Request for Service <b>&rarr;</b></button>'+
         '<a class="btn-outline" href="#internship-'+key+'">Internship programme <b>&rarr;</b></a></div>'+
       '</div><div class="dp-art" id="dpArt"></div></div>'+
-      '<div class="dp-sec"><small>What Reaperotics provides</small><div class="dp-offers'+(offers(key).length===5?' n5':'')+'">'+offers(key).map(function(o,k){return '<div class="dp-offer" style="--d:'+k+'"><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></div>'+
+      '<div class="dp-sec"><small>What Reaperotics provides</small>'+
+        '<div class="dp-offers">'+client.map(function(o,k){return '<div class="dp-offer" style="--d:'+k+'"><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div>'+
+        '<p class="dp-sub">Learning and programmes</p>'+
+        '<div class="dp-offers'+(learn.length===5?' n5':'')+'">'+learn.map(function(o,k){return '<div class="dp-offer" style="--d:'+k+'"><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></div>'+
+      '<div class="dp-sec"><small>Services we offer</small><div class="dp-offers">'+S.services.map(function(o,k){return '<div class="dp-offer" style="--d:'+k+'"><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></div>'+
+      '<div class="dp-sec"><small>How we deliver</small><div class="dp-split">'+
+        '<div class="dp-block"><small>What you receive</small><ul class="dp-focus">'+S.deliver.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></div>'+
+        '<div class="dp-block" style="--d:1"><small>How we work with you</small><ul class="dp-rules">'+HOWWE.map(function(r){return '<li><b>'+r[0]+'</b>'+r[1]+'</li>'}).join('')+'</ul></div>'+
+      '</div></div>'+
+      '<div class="dp-pipe"><small>Our working process: from requirement to delivery</small><ol class="dp-steps six">'+S.steps.map(function(t,k){return '<li><em>0'+(k+1)+'</em><b>'+PSTEPS[k]+'</b><span>'+t+'</span></li>'}).join('')+'</ol></div>'+
       '<div class="dp-grid">'+
         '<div class="dp-block" style="--d:0"><small>What we work on</small><ul class="dp-focus">'+focus.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></div>'+
         '<div class="dp-block" style="--d:1"><small>Toolchain</small><div class="dp-chips">'+chipsFor(key)+'</div></div>'+
         '<div class="dp-block" style="--d:2"><small>Projects</small><p>'+d.projects+'</p><div class="dp-status"><i></i>In progress</div></div>'+
-      '</div>'+flowFor(key,'How the work flows')+
+      '</div>'+flowFor(key,'How the learning programme flows')+
+      '<div class="internship-panel dp-intern"><div class="internship-copy"><span class="internship-kicker">Have a requirement?</span><h3>Tell us what you need in '+d.title+'</h3><p>Describe your requirements and we will reply with the next steps.</p></div>'+
+      '<div class="internship-actions"><button class="btn-solid" type="button" data-request="'+key+'">Request for Service <b>&rarr;</b></button></div></div>'+
       '<div class="dp-nav" aria-label="Other domains"><a href="#domain-'+pK+'" data-go="'+pK+'"><span>&larr; Previous</span><strong>'+DOMAIN_DATA[pK].title+'</strong></a><a href="#domain-'+nK+'" data-go="'+nK+'"><span>Next &rarr;</span><strong>'+DOMAIN_DATA[nK].title+'</strong></a></div>';
     artFor(key,document.getElementById('dpArt'),'pg');
   }
@@ -2338,7 +2548,7 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
       '<div class="internship-panel dp-intern"><div class="internship-copy"><span class="internship-kicker">Next batch</span><h3>Ready to start?</h3><p>Register for '+internName(key)+' and tell us a little about your interests and experience. The team will guide you from there.</p></div>'+
       '<div class="internship-actions"><button class="btn-solid" type="button" data-join="'+d.formValue+'">Register now <b>&rarr;</b></button><a class="btn-outline" href="#internships">All internships <b>&rarr;</b></a></div></div>'+
       '<div class="dp-nav" aria-label="Other internships"><a href="#internship-'+pK+'"><span>&larr; Previous</span><strong>'+internName(pK)+'</strong></a><a href="#internship-'+nK+'"><span>Next &rarr;</span><strong>'+internName(nK)+'</strong></a></div>';
-    artFor(key,document.getElementById('ipArt'),'ip');
+    artFor(key,document.getElementById('ipArt'),'ip','static');
   }
 
   /* ---------- Person page ---------- */
@@ -2477,15 +2687,15 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
   var HEX={black:'#151515',brown:'#7b4a1e',red:'#d33a2c',orange:'#f08a1c',yellow:'#e8cf2a',green:'#2e9d4a',blue:'#2a64d6',violet:'#8a43c9',grey:'#8a8a8a',white:'#f2f2f2',gold:'#c9a227',silver:'#b9bcc2'};
   function sel(a){return a.map(function(n,i){return [i,n]})}
   var T=[
-  {c:'Electronics',t:'LED resistor',d:'Find a safe resistor for an LED.',fm:'R = (Vs − Vf) ÷ I',f:[['V','Supply voltage (V)',5],['F','LED voltage (V)',2],['I','LED current (mA)',15]],
+  {c:'VLSI & Electronics',t:'LED resistor',d:'Find a safe resistor for an LED.',fm:'R = (Vs − Vf) ÷ I',f:[['V','Supply voltage (V)',5],['F','LED voltage (V)',2],['I','LED current (mA)',15]],
    fn:function(v){if(!(v.V>v.F)||!(v.I>0))return 'Supply voltage must be higher than the LED voltage.';var R=(v.V-v.F)/(v.I/1000);return o(ohm(std(R)),'Exact value '+f(R,1)+' Ω; use the next standard value up. About '+f((v.V-v.F)*v.I,0)+' mW is lost as heat.')}},
-  {c:'Electronics',t:'Ohm’s law solver',d:'Leave one box empty and it works that one out.',fm:'V = I × R',f:[['V','Voltage (V)',9],['I','Current (mA)',''],['R','Resistance (Ω)',330]],
+  {c:'VLSI & Electronics',t:'Ohm’s law solver',d:'Leave one box empty and it works that one out.',fm:'V = I × R',f:[['V','Voltage (V)',9],['I','Current (mA)',''],['R','Resistance (Ω)',330]],
    fn:function(v){var n=['V','I','R'].filter(function(k){return isNaN(v[k])});if(n.length!==1)return 'Leave exactly one box empty.';var V=v.V,I=v.I,R=v.R,r;
     if(n[0]==='V'){V=I/1000*R;r=f(V)+' V'}else if(n[0]==='I'){I=V/R*1000;r=f(I)+' mA'}else{R=V/(I/1000);r=ohm(R)}
     return o(r,'Power: '+f(V*I,1)+' mW. Check your resistor can handle it.')}},
-  {c:'Electronics',t:'Voltage divider',d:'Two resistors that scale a voltage down.',fm:'Vout = Vin × R2 ÷ (R1 + R2)',f:[['V','Input voltage (V)',5],['A','R1 (kΩ)',10],['B','R2 (kΩ)',20]],
+  {c:'VLSI & Electronics',t:'Voltage divider',d:'Two resistors that scale a voltage down.',fm:'Vout = Vin × R2 ÷ (R1 + R2)',f:[['V','Input voltage (V)',5],['A','R1 (kΩ)',10],['B','R2 (kΩ)',20]],
    fn:function(v){if(!(v.A>0&&v.B>0))return 'Enter positive resistances.';return o(f(v.V*v.B/(v.A+v.B))+' V','Draws '+f(v.V/(v.A+v.B),3)+' mA. Do not connect heavy loads to a divider output.')}},
-  {c:'Electronics',t:'Resistor colour code',d:'Choose the bands, read the value.',fm:'(digit 1 digit 2) × multiplier',f:[['a','Band 1',2,sel(DIG)],['b','Band 2',2,sel(DIG)],['m','Band 3 (multiplier)',2,sel(MUL)],['t','Band 4 (tolerance)',2,sel(TOL)]],
+  {c:'VLSI & Electronics',t:'Resistor colour code',d:'Choose the bands, read the value.',fm:'(digit 1 digit 2) × multiplier',f:[['a','Band 1',2,sel(DIG)],['b','Band 2',2,sel(DIG)],['m','Band 3 (multiplier)',2,sel(MUL)],['t','Band 4 (tolerance)',2,sel(TOL)]],
    fn:function(v){var R=(v.a*10+v.b)*Math.pow(10,MEXP[v.m]),cs=[DIG[v.a],DIG[v.b],MUL[v.m],TOL[v.t]],x=[62,92,122,158],s='<svg viewBox="0 0 220 60" class="resv" role="img" aria-label="Resistor"><path d="M0 30H220" stroke="#999" stroke-width="3"/><rect x="40" y="8" width="140" height="44" rx="20" fill="#d9c7a0"/>';
     cs.forEach(function(c,i){s+='<rect x="'+x[i]+'" y="8" width="12" height="44" fill="'+HEX[c]+'"/>'});return s+'</svg>'+o(ohm(R)+' ±'+TV[v.t]+'%')}},
   {c:'Embedded',t:'PWM explorer',d:'Drag the duty cycle and watch the average voltage.',fm:'Vavg = Vhigh × duty',f:[['D','Duty cycle (%)',50,'range'],['V','High level (V)',5],['H','Frequency (Hz)',1000]],
@@ -2495,13 +2705,13 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
    fn:function(v){var n=Math.floor(v.N);if(!(n>=0&&n<=4294967295))return 'Enter a whole number from 0 to 4,294,967,295.';var b=n.toString(2);while(b.length%8)b='0'+b;return o(b.replace(/(.{4})(?=.)/g,'$1 '),'Hex 0x'+n.toString(16).toUpperCase()+'. Needs '+b.length/8+' byte'+(b.length>8?'s':'')+'.')}},
   {c:'Embedded',t:'ADC resolution',d:'What a microcontroller reading really means.',fm:'volts = reading × Vref ÷ 2ⁿ',f:[['B','ADC bits',12],['R','Reference voltage (V)',3.3],['X','Reading',2048]],
    fn:function(v){var L=Math.pow(2,v.B);if(!(L>1&&v.R>0))return 'Enter valid values.';return o(f(v.X*v.R/L,3)+' V','Each step is '+f(v.R/L*1000,3)+' mV. Highest reading is '+(L-1)+'.')}},
-  {c:'Drones',t:'Flight time estimator',d:'A rough hover time for a battery.',fm:'minutes = capacity × usable ÷ current × 60',f:[['C','Battery (mAh)',3000],['A','Average current (A)',20],['U','Usable battery (%)',80]],
+  {c:'UAV',t:'Flight time estimator',d:'A rough hover time for a battery.',fm:'minutes = capacity × usable ÷ current × 60',f:[['C','Battery (mAh)',3000],['A','Average current (A)',20],['U','Usable battery (%)',80]],
    fn:function(v){if(!(v.C>0&&v.A>0&&v.U>0))return 'Enter positive numbers.';return o('about '+f(v.C/1000*v.U/100/v.A*60,1)+' min','Wind, payload and flying style change this, so keep a safety reserve.')}},
-  {c:'Drones',t:'Thrust-to-weight',d:'Will it lift off with margin to spare?',fm:'ratio = motors × thrust each ÷ weight',f:[['W','Take-off weight (g)',1200],['N','Motors',4],['P','Max thrust per motor (g)',900]],
+  {c:'UAV',t:'Thrust-to-weight',d:'Will it lift off with margin to spare?',fm:'ratio = motors × thrust each ÷ weight',f:[['W','Take-off weight (g)',1200],['N','Motors',4],['P','Max thrust per motor (g)',900]],
    fn:function(v){var r=v.N*v.P/v.W;if(!(r>0))return 'Enter positive numbers.';var t=r<1?'Will not lift off.':r<1.5?'Very marginal. Expect poor control.':r<2?'Gentle flying only.':r<4?'Good for general flying.':'Very powerful, suited to racing.';return o(f(r)+' : 1',t+' Builders usually aim for 2 : 1 or more.')}},
-  {c:'Drones',t:'Battery pack builder',d:'Cells in series and parallel.',fm:'Wh = nominal volts × amp-hours',f:[['S','Cells in series (S)',4],['P','Cells in parallel (P)',1],['M','Capacity per cell (mAh)',1500],['K','Discharge rating (C)',25]],
+  {c:'UAV',t:'Battery pack builder',d:'Cells in series and parallel.',fm:'Wh = nominal volts × amp-hours',f:[['S','Cells in series (S)',4],['P','Cells in parallel (P)',1],['M','Capacity per cell (mAh)',1500],['K','Discharge rating (C)',25]],
    fn:function(v){var cap=v.P*v.M;if(!(v.S>0&&cap>0))return 'Enter positive numbers.';return o(f(3.7*v.S,1)+' V nominal','Full charge '+f(4.2*v.S,1)+' V. Capacity '+f(cap,0)+' mAh, energy '+f(3.7*v.S*cap/1000,1)+' Wh. Safe continuous current about '+f(v.K*cap/1000,0)+' A.')}},
-  {c:'Drones',t:'Aerial map resolution',d:'How sharp will your drone survey be?',fm:'GSD = sensor width × altitude ÷ (focal length × image width)',f:[['S','Sensor width (mm)',13.2],['L','Focal length (mm)',8.8],['H','Altitude (m)',60],['W','Image width (px)',5472]],
+  {c:'UAV',t:'Aerial map resolution',d:'How sharp will your drone survey be?',fm:'GSD = sensor width × altitude ÷ (focal length × image width)',f:[['S','Sensor width (mm)',13.2],['L','Focal length (mm)',8.8],['H','Altitude (m)',60],['W','Image width (px)',5472]],
    fn:function(v){var g=v.S*v.H*100/(v.L*v.W);if(!(g>0))return 'Enter positive numbers.';return o(f(g)+' cm per pixel','One photo covers about '+f(g*v.W/100,0)+' m of ground width. Fly lower for finer detail.')}},
   {c:'Robotics',t:'Gear ratio',d:'Trade speed for turning force.',fm:'ratio = driven teeth ÷ driving teeth',f:[['R','Motor speed (RPM)',300],['A','Driving gear teeth',12],['B','Driven gear teeth',36]],
    fn:function(v){if(!(v.R>0&&v.A>0&&v.B>0))return 'Enter positive numbers.';return o(f(v.B/v.A)+' : 1','Output speed '+f(v.R*v.A/v.B,0)+' RPM. Torque rises by the same ratio, minus friction.')}},
@@ -2510,9 +2720,36 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
   {c:'Wireless',t:'Wavelength and antenna',d:'Size a simple antenna for a frequency.',fm:'λ = speed of light ÷ frequency',f:[['F','Frequency (MHz)',433]],
    fn:function(v){if(!(v.F>0))return 'Enter a frequency.';var l=29979.2458/v.F;return o(f(l,1)+' cm wavelength','A quarter-wave antenna is about '+f(l/4,1)+' cm long.')}},
   {c:'Wireless',t:'Signal loss over distance',d:'Free-space path loss of a radio link.',fm:'FSPL = 20 log₁₀(d km) + 20 log₁₀(f MHz) + 32.44',f:[['F','Frequency (MHz)',2400],['D','Distance (km)',1]],
-   fn:function(v){if(!(v.F>0&&v.D>0))return 'Enter positive numbers.';return o(f(20*Math.log10(v.D)+20*Math.log10(v.F)+32.44,1)+' dB','Every doubling of distance costs about 6 dB. Real links lose more to walls and trees.')}}
+   fn:function(v){if(!(v.F>0&&v.D>0))return 'Enter positive numbers.';return o(f(20*Math.log10(v.D)+20*Math.log10(v.F)+32.44,1)+' dB','Every doubling of distance costs about 6 dB. Real links lose more to walls and trees.')}},
+  {c:'Wireless',t:'Link budget',d:'Is there enough signal margin to keep a link working?',fm:'margin = Tx power + gains − path loss − receiver sensitivity',f:[['P','Transmit power (dBm)',20],['G','Total antenna gain (dBi)',5],['L','Path loss (dB)',100],['S','Receiver sensitivity (dBm)',-110]],
+   fn:function(v){var m=v.P+v.G-v.L-v.S;if(isNaN(m))return 'Enter all four values.';return o(f(m,1)+' dB margin',m<0?'The link will not work. Add gain or power, or shorten the distance.':m<10?'Works on paper but is fragile. Aim for 10 dB or more.':'A healthy margin for fading and obstacles.')}},
+  {c:'Embedded',t:'UART transfer time',d:'How long does a serial message take?',fm:'time = bytes × 10 bits ÷ baud rate',f:[['N','Message size (bytes)',64],['R','Baud rate',115200]],
+   fn:function(v){if(!(v.N>0&&v.R>0))return 'Enter positive numbers.';return o(f(v.N*10/v.R*1000,2)+' ms','Each byte uses 10 bits (start, 8 data, stop). Top rate is about '+f(v.R/10,0)+' bytes per second.')}},
+  {c:'Robotics',t:'Two-link arm reach',d:'Joint angles needed to reach a point.',fm:'cos θ2 = (x² + y² − L1² − L2²) ÷ (2 · L1 · L2)',f:[['A','Link 1 (cm)',20],['B','Link 2 (cm)',15],['X','Target x (cm)',25],['Y','Target y (cm)',10]],
+   fn:function(v){if(!(v.A>0&&v.B>0))return 'Enter positive link lengths.';var c=(v.X*v.X+v.Y*v.Y-v.A*v.A-v.B*v.B)/(2*v.A*v.B);if(!(c>=-1&&c<=1))return 'Out of reach. The arm can reach '+f(Math.abs(v.A-v.B),1)+' to '+f(v.A+v.B,1)+' cm from its base.';var t2=Math.acos(c),t1=Math.atan2(v.Y,v.X)-Math.atan2(v.B*Math.sin(t2),v.A+v.B*Math.cos(t2)),k=180/Math.PI;return o('Shoulder '+f(t1*k,1)+'°, elbow '+f(t2*k,1)+'°','One of two solutions. The mirrored pose, with the elbow bent the other way, reaches the same point.')}},
+  {c:'VLSI & Electronics',t:'Logic gate lab',d:'Pick a gate and inputs, then read the truth table.',fm:'NAND = NOT (A AND B)',f:[['G','Gate',0,sel(['AND','OR','NAND','NOR','XOR','XNOR'])],['A','Input A',1,sel(['0','1'])],['B','Input B',1,sel(['0','1'])]],
+   fn:function(v){var g=['AND','OR','NAND','NOR','XOR','XNOR'][v.G];function e(a,b){return g==='AND'?a&b:g==='OR'?a|b:g==='NAND'?1-(a&b):g==='NOR'?1-(a|b):g==='XOR'?a^b:1-(a^b)}
+    var t='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px"><tr><th align="left">A</th><th align="left">B</th><th align="left">Out</th></tr>';
+    [[0,0],[0,1],[1,0],[1,1]].forEach(function(p){var hit=p[0]===v.A&&p[1]===v.B;t+='<tr style="'+(hit?'font-weight:700;color:var(--accent)':'')+'"><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+e(p[0],p[1])+'</td></tr>'});
+    return o(g+'('+v.A+', '+v.B+') = '+e(v.A,v.B))+t+'</table>'}},
+  {c:'VLSI & Electronics',t:'Clock and timing',d:'Will your logic finish before the next clock edge?',fm:'slack = period − (clk-to-Q + logic delay + setup)',f:[['F','Clock (MHz)',100],['Q','Clk-to-Q (ns)',0.5],['L','Logic delay (ns)',6],['S','Setup time (ns)',0.4]],
+   fn:function(v){if(!(v.F>0))return 'Enter a clock frequency.';var T=1000/v.F,need=v.Q+v.L+v.S,sl=T-need;return o(sl>=0?'Meets timing':'Fails timing','Period '+f(T,2)+' ns, path needs '+f(need,2)+' ns, slack '+f(sl,2)+' ns. Highest safe clock is about '+f(1000/need,1)+' MHz.')}},
+  {c:'CAD',t:'Cantilever beam check',d:'Stress and bend of a rectangular beam fixed at one end.',fm:'σ = 6PL ÷ (b·h²)    δ = 4PL³ ÷ (E·b·h³)',f:[['L','Length (mm)',100],['B','Width (mm)',20],['H','Thickness (mm)',5],['P','End load (N)',50],['E','Modulus (GPa)',70],['Y','Yield strength (MPa)',240]],
+   fn:function(v){if(!(v.L>0&&v.B>0&&v.H>0&&v.P>0&&v.E>0&&v.Y>0))return 'Enter positive numbers.';var s=6*v.P*v.L/(v.B*v.H*v.H),d=4*v.P*Math.pow(v.L,3)/(v.E*1000*v.B*Math.pow(v.H,3)),n=v.Y/s;return o(f(s,1)+' MPa','Tip bends '+f(d,2)+' mm. Safety factor '+f(n,2)+(n<1?': it would yield.':n<2?': tight, consider a thicker section.':': comfortable.'))}},
+  {c:'CAD',t:'Part mass',d:'Weight of a solid block from its size and material.',fm:'mass = volume × density',f:[['L','Length (mm)',100],['W','Width (mm)',50],['H','Height (mm)',10],['M','Material',0,sel(['Aluminium','Steel','Titanium','ABS plastic','PLA plastic','Carbon fibre'])]],
+   fn:function(v){var D=[2.7,7.85,4.51,1.05,1.24,1.6][v.M],V=v.L*v.W*v.H/1000;if(!(V>0))return 'Enter positive sizes.';return o(f(V*D,1)+' g','Volume '+f(V,1)+' cm³ at '+D+' g/cm³. Real parts with holes and pockets weigh less.')}},
+  {c:'AI & Vision',t:'Detection metrics',d:'Score an object detector from its counts.',fm:'precision = TP ÷ (TP + FP)    recall = TP ÷ (TP + FN)',f:[['T','True positives',80],['P','False positives',10],['N','False negatives',20]],
+   fn:function(v){var p=v.T/(v.T+v.P),r=v.T/(v.T+v.N);if(!isFinite(p)||!isFinite(r)||p+r===0)return 'Enter counts above zero.';return o('F1 '+f(2*p*r/(p+r),2),'Precision '+f(p*100,1)+'%, recall '+f(r*100,1)+'%. '+(p>r?'Careful, but it misses objects.':'Finds most objects, but raises false alarms.'))}},
+  {c:'AI & Vision',t:'Box overlap (IoU)',d:'How well does a predicted box match the real one?',fm:'IoU = overlap area ÷ combined area',f:[['a','Box A x',10],['b','Box A y',10],['c','Box A width',100],['d','Box A height',80],['e','Box B x',40],['g','Box B y',30],['h','Box B width',100],['i','Box B height',80]],
+   fn:function(v){var w=Math.max(0,Math.min(v.a+v.c,v.e+v.h)-Math.max(v.a,v.e)),k=Math.max(0,Math.min(v.b+v.d,v.g+v.i)-Math.max(v.b,v.g)),I=w*k,U=v.c*v.d+v.h*v.i-I;if(!(U>0))return 'Enter positive sizes.';var r=I/U;return o(f(r,2),r>=.5?'Counts as a match at the usual 0.5 threshold.':'Below the usual 0.5 threshold, so it counts as a miss.')}},
+  {c:'AI & Vision',t:'Input memory',d:'How much memory does a batch of images need?',fm:'bytes = width × height × channels × batch × bytes per value',f:[['W','Width (px)',640],['H','Height (px)',640],['C','Channels',3],['B','Batch size',8],['Z','Number type',2,sel(['uint8 (1 byte)','float16 (2 bytes)','float32 (4 bytes)'])]],
+   fn:function(v){var m=v.W*v.H*v.C*v.B*[1,2,4][v.Z]/1048576;if(!(m>0))return 'Enter positive numbers.';return o(f(m,1)+' MB','This is only the input. Activations and weights need more.')}},
+  {c:'Enterprise',t:'Reorder point and EOQ',d:'When to reorder stock, and how much.',fm:'ROP = demand × lead time + safety stock    EOQ = √(2DS ÷ H)',f:[['d','Daily demand (units)',20],['L','Lead time (days)',7],['S','Safety stock (units)',30],['D','Yearly demand (units)',7300],['O','Cost per order',50],['H','Holding cost per unit per year',4]],
+   fn:function(v){if(!(v.D>0&&v.O>0&&v.H>0))return 'Enter positive numbers.';var q=Math.sqrt(2*v.D*v.O/v.H);return o('Reorder at '+f(v.d*v.L+v.S,0)+' units','Order about '+f(q,0)+' units each time, roughly '+f(v.D/q,1)+' orders a year.')}},
+  {c:'Enterprise',t:'Payback period',d:'How long until a new system pays for itself?',fm:'months = investment ÷ (monthly saving − monthly running cost)',f:[['I','Investment',60000],['S','Monthly saving',8000],['R','Monthly running cost',1500]],
+   fn:function(v){var n=v.S-v.R;if(!(v.I>0)||!(n>0))return 'Savings must be higher than running costs.';return o(f(v.I/n,1)+' months','Net gain after payback is '+f(n,0)+' per month.')}}
   ];
-  var cats=['All','Electronics','Embedded','Drones','Robotics','Wireless'],grid=$('labGrid'),tabs=$('labTabs');
+  var cats=['All','UAV','Robotics','Embedded','Wireless','VLSI & Electronics','CAD','AI & Vision','Enterprise'],grid=$('labGrid'),tabs=$('labTabs');
   T.forEach(function(t,k){
     var d=document.createElement('div');d.className='lab-card';d.dataset.c=t.c;
     var h='<small>'+t.c+'</small><h3>'+t.t+'</h3><p class="lab-d">'+t.d+'</p>';
@@ -2555,6 +2792,74 @@ function showLabelsStatic(svg){[].forEach.call(svg.querySelectorAll('.lbl'),func
   function pick(btn,ok){seen++;if(ok)score++;[].forEach.call($('qOpts').children,function(b){b.disabled=true});btn.classList.add(ok?'right':'wrong');if(!ok){[].forEach.call($('qOpts').children,function(b){if(b.textContent===cur[2])b.classList.add('right')})}
     $('qWhy').textContent=(ok?'Correct. ':'Not quite. ')+cur[5];$('qScore').textContent='Score '+score+' / '+seen;$('qFb').hidden=false}
   qdeck();$('qNext').addEventListener('click',ask);ask();
+})();
+</script>
+<script>
+(function(){
+  var panel=document.getElementById('dcPanel'),tabs=document.getElementById('dcTabs');
+  if(!panel||!tabs)return;
+  var D=[
+   {n:'UAV',t:'UAV and Drones',b:'Aircraft that fly themselves: airframe, flight controller, sensors and a mission plan.',
+    ex:['Size a pack in Battery pack builder and note the flight time','Check a 1.2 kg quad reaches at least 2 : 1 thrust-to-weight','Plan a survey at 60 m and read the ground resolution','Write a pre-flight checklist: props off, polarity, failsafe, GPS fix'],
+    q:[['Which kind of flight mode holds position using GPS?','Position hold (Loiter)','Acro','Manual rate','Position-hold modes use GPS and a barometer. Acro gives raw rate control with no self-levelling.'],['What does SITL let you do?','Run real flight code on a simulated aircraft','Charge a battery faster','Print an airframe','Software in the loop runs the actual flight stack against a simulated vehicle, so crashes cost nothing.'],['Before testing motors indoors you should','Remove the propellers','Set full throttle','Disconnect the receiver','Props off prevents injury if a motor spins up by accident.']]},
+   {n:'Robotics',t:'Robotics',b:'Mechanisms, control and software that let a machine sense, decide and move.',
+    ex:['Pick a wheel size and gear ratio, then work out top speed','Use the two-link arm tool to reach a point 20 cm away','Sketch a URDF with two links and one joint','List three sensors a robot needs to know where it is'],
+    q:[['What does SLAM produce?','A map and the robot position within it','A faster motor','A battery report','Simultaneous localisation and mapping builds a map while tracking where the robot is.'],['In ROS 2, nodes talk to each other through','Topics','Gears','Capacitors','Nodes publish and subscribe to topics, and also use services and actions.'],['More gear reduction gives','More torque and less speed','More speed and less torque','No change','A reduction trades speed for turning force.']]},
+   {n:'Embedded',t:'Embedded Systems',b:'Small computers inside devices: firmware, sensors and connectivity.',
+    ex:['Convert an ADC reading to volts with the ADC tool','Set a PWM duty to dim an LED to about 25%','Work out how long 64 bytes take at 115200 baud','Write down which pins an I2C sensor needs'],
+    q:[['How many signal wires does I2C use?','Two (SDA and SCL)','One','Eight','Data and clock, plus a shared ground.'],['What does an RTOS help guarantee?','Tasks run within predictable deadlines','Free memory','Faster Wi-Fi','A real-time operating system schedules tasks so time-critical work is not missed.'],['A pull-up resistor on a button input keeps the pin','High when the button is not pressed','Low at all times','Floating','Without it the pin floats and gives random readings.']]},
+   {n:'Wireless',t:'Wireless Communication',b:'Radio links, signals and networks, from antenna to packet.',
+    ex:['Find the quarter-wave length for 868 MHz','Work out path loss at 2.4 GHz over 500 m','Build a link budget and read the margin','Explain why walls reduce range'],
+    q:[['Higher frequencies usually','Lose more signal over distance and through walls','Travel further','Need no antenna','Free-space loss rises with frequency, and walls absorb higher frequencies more.'],['What does an SDR do?','Handles tuning and decoding in software','Charges phones','Prints antennas','Software-defined radio moves much of the radio into code you can change.'],['A decibel (dB) is','A ratio on a logarithmic scale','A unit of voltage','A unit of frequency','Decibels compare two power levels, which is why gains and losses simply add.']]},
+   {n:'VLSI & Electronics',t:'VLSI and Electronics',b:'Digital and analog design, from a logic gate to a chip layout.',
+    ex:['Fill a gate truth table by hand, then check it in Logic gate lab','Test a clock path in Clock and timing','Choose a resistor for a 2 V LED on 5 V','Write a one-line Verilog assign for an XOR'],
+    q:[['What does synthesis do?','Turns RTL code into gates','Draws the PCB','Tests the battery','Synthesis maps your hardware description onto a library of logic gates.'],['Setup time is','How long data must be stable before the clock edge','Time to install software','Battery life','If data changes too close to the clock edge, the flip-flop can capture the wrong value.'],['A NAND gate outputs 0 only when','Both inputs are 1','Either input is 1','Both inputs are 0','NAND is the opposite of AND, so it is 0 only when both inputs are 1.']]},
+   {n:'CAD',t:'CAD and Simulation',b:'Parametric models, strength checks and parts ready to make.',
+    ex:['Find the mass of a bracket in Part mass','Check a 5 mm plate in Cantilever beam check','Change the thickness from 5 to 6 mm and compare the safety factor','Note which dimensions you would make parametric'],
+    q:[['FEA is used to','Predict stress and deflection before building','Print parts','Order materials','Finite element analysis shows where a part bends or may fail on screen.'],['Doubling a beam thickness changes its stiffness by about','8 times','2 times','No change','Bending stiffness rises with the cube of thickness, so 2 cubed is 8.'],['Why make a CAD model parametric?','Dimensions can change and the model updates','It prints faster','It weighs less','Parametric models are driven by dimensions, so edits flow through the whole design.']]},
+   {n:'AI & Vision',t:'AI and Software',b:'Computer vision, trained models and tools that people can actually use.',
+    ex:['Score a detector in Detection metrics','Check IoU for two overlapping boxes','Estimate input memory for a batch of eight 640 by 640 images','List what could make your training data biased'],
+    q:[['IoU measures','Overlap between two boxes','Image brightness','Training time','Intersection over union compares a predicted box with the true one.'],['High precision but low recall means','It is right when it detects, but it misses many objects','It detects everything','It never errs','Precision counts false alarms. Recall counts missed objects.'],['Overfitting is when a model','Memorises training data and fails on new data','Trains too fast','Uses too little memory','An overfitted model looks great on training images and poor on unseen ones.']]},
+   {n:'Enterprise',t:'Enterprise Tools',b:'Business systems, workflows and the data that connects them.',
+    ex:['Calculate a reorder point in Reorder point and EOQ','Work out the order quantity for a part','Trace an order from sales to finance on paper','List which department owns each step'],
+    q:[['What does ERP stand for?','Enterprise resource planning','Electronic route protocol','Engineering report process','ERP software joins finance, stock, sales and purchasing in one system.'],['A single source of truth means','All teams use the same data','One person holds all data','Data is deleted weekly','Everyone works from one record, so numbers agree across departments.'],['The reorder point is','The stock level that triggers a new order','The price of an item','The size of a warehouse','When stock falls to this level, it is time to order again.']]}
+  ];
+  var st={},cur=0;
+  function S(i){return st[i]||(st[i]={chk:[],qi:0,score:0,ans:null})}
+  function order(s){var r=(cur+s.qi)%3;return [0,1,2].map(function(k){return (k+r)%3})}
+  function quiz(){
+    var d=D[cur],s=S(cur);
+    if(s.qi>=d.q.length)return '<small class="lc-k">Mini quiz</small><p class="q-text">You scored '+s.score+' of '+d.q.length+'.</p><button class="btn-outline" type="button" data-a="again">Try again <b>&rarr;</b></button>';
+    var q=d.q[s.qi],a=order(s),h='<small class="lc-k">Mini quiz &middot; question '+(s.qi+1)+' of '+d.q.length+'</small><p class="q-text">'+q[0]+'</p><div class="q-opts">';
+    a.forEach(function(o,i){var c='q-opt',dis='';if(s.ans!==null){dis=' disabled';if(o===0)c+=' right';else if(i===s.ans)c+=' wrong'}h+='<button type="button" class="'+c+'" data-a="opt" data-i="'+i+'"'+dis+'>'+q[1+o]+'</button>'});
+    h+='</div>';
+    if(s.ans!==null)h+='<div class="q-fb"><p>'+(a[s.ans]===0?'Correct. ':'Not quite. ')+q[4]+'</p><button type="button" class="btn-outline" data-a="next">'+(s.qi+1<d.q.length?'Next question':'See score')+' <b>&rarr;</b></button></div>';
+    return h;
+  }
+  function prog(){
+    var d=D[cur],s=S(cur),n=s.chk.filter(Boolean).length;
+    document.getElementById('dcProg').textContent=n+' of '+d.ex.length+' exercises done';
+    document.getElementById('dcBar').style.width=(n/d.ex.length*100)+'%';
+  }
+  function render(){
+    var d=D[cur],s=S(cur);
+    panel.innerHTML='<div><small class="lc-k">Bench exercises</small><h3>'+d.t+'</h3><p class="lc-b">'+d.b+'</p><ul class="lc-list">'+
+      d.ex.map(function(x,i){return '<li><label><input type="checkbox" class="lc-chk" data-i="'+i+'"'+(s.chk[i]?' checked':'')+'><span>'+x+'</span></label></li>'}).join('')+
+      '</ul><p class="lc-prog" id="dcProg"></p><div class="lc-bar"><i id="dcBar"></i></div><button class="btn-outline" type="button" data-a="calc">Open '+d.n+' calculators <b>&rarr;</b></button></div><div id="dcQuiz">'+quiz()+'</div>';
+    prog();
+    [].forEach.call(tabs.children,function(b,i){b.classList.toggle('on',i===cur)});
+  }
+  D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='lab-tab'+(i?'':' on');b.textContent=d.n;b.onclick=function(){cur=i;render()};tabs.appendChild(b)});
+  panel.addEventListener('change',function(e){if(e.target.classList.contains('lc-chk')){S(cur).chk[+e.target.dataset.i]=e.target.checked;prog()}});
+  panel.addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    var a=b.dataset.a,s=S(cur),qz=document.getElementById('dcQuiz');
+    if(a==='opt'){var i=+b.dataset.i;s.ans=i;if(order(s)[i]===0)s.score++;qz.innerHTML=quiz()}
+    else if(a==='next'){s.qi++;s.ans=null;qz.innerHTML=quiz()}
+    else if(a==='again'){s.qi=0;s.score=0;s.ans=null;qz.innerHTML=quiz()}
+    else if(a==='calc'){var name=D[cur].n;[].forEach.call(document.querySelectorAll('#labTabs .lab-tab'),function(t){if(t.textContent===name)t.click()});document.getElementById('labTabs').scrollIntoView()}
+  });
+  render();
 })();
 </script>
 </body></html>
