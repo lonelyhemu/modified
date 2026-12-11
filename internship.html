@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internships | REAPEROTICS</title>
+<meta name="description" content="Reaperotics 96-day engineering internships: VLSI, Embedded, UAV and Drone, Robotics, Computer Vision, Wireless Communication, CAD and Product Design. Build real projects with free, industry tools.">
+<link rel="canonical" href="https://reaperotics.me/internship.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f0f0;--bg-glass:rgba(240,240,240,.88);--ink:#0a0a0a;--text:#262626;--muted:#777;--faint:#b5b5b5;--line:#c4c4c4;--card:#f6f6f6;--head:80px;color-scheme:light}
+:root[data-theme=dark]{--bg:#0c0c0d;--bg-glass:rgba(12,12,13,.88);--ink:#f2f2f2;--text:#d0d0d0;--muted:#8d8d90;--faint:#55555a;--line:#303034;--card:#131315;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Inter,system-ui,-apple-system,sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+header{position:fixed;inset:0 0 auto;height:var(--head);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw;background:var(--bg);background:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .3s}
+.brand{display:flex;align-items:center;color:var(--ink);flex:none}
+.brand .m{width:48px;height:58px}
+.brand i{width:1px;height:34px;background:var(--line);margin:0 28px}
+.brand .w{width:150px;height:11px}
+nav{display:flex;gap:clamp(16px,2.2vw,36px);position:absolute;left:50%;transform:translateX(-50%)}
+nav a{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:8px 0;border-bottom:1.5px solid transparent;transition:border-color .2s;white-space:nowrap}
+nav a:hover{border-color:var(--faint)}
+nav a.on{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.tools{display:flex;align-items:center;gap:14px;border-left:1px solid var(--line);padding-left:24px;height:34px}
+button{background:none;border:0;color:var(--ink);cursor:pointer;font:inherit}
+.tools button{display:grid;place-items:center;width:34px;height:34px}
+#theme span{width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;transition:background .3s}
+#theme:hover span{background:linear-gradient(90deg,transparent 50%,currentColor 50%)}
+:root[data-theme=dark] #theme span{background:currentColor}
+#menu{display:none;font-size:22px}
+.eyebrow{display:flex;align-items:center;gap:16px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.eyebrow::before{content:"";width:52px;height:1.5px;background:currentColor;flex:none;transform-origin:left;transform:scaleX(0);transition:transform .85s cubic-bezier(.22,1,.36,1)}
+.wrap{width:100%;padding:0 7.8vw}
+.page{padding:90px 0;border-top:1px solid var(--line)}
+.top{padding-top:calc(var(--head) + 70px);border-top:0}
+h1,h2{color:var(--ink);font-size:clamp(30px,4vw,52px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase;margin:22px 0 14px}
+h2{font-size:clamp(24px,3vw,38px)}
+.intro{max-width:680px}
+.tabs{display:flex;flex-wrap:wrap;margin-top:40px;border:1px solid var(--line);width:max-content;max-width:100%}
+.tabs button{padding:14px 22px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s}
+.tabs button:hover{background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.cta{display:inline-flex;align-items:center;gap:16px;margin-top:36px;padding:16px 28px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s,transform .2s}
+.cta:hover{opacity:.88;transform:translateY(-2px)}
+.cta b{font-weight:400;font-size:18px;transition:transform .2s}.cta:hover b{transform:translateX(6px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);margin-top:44px}
+.stats div{padding:24px 20px;border-right:1px solid var(--line);background:var(--card)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;color:var(--ink);font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.stats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cmp{overflow-x:auto;margin-top:40px;border:1px solid var(--line)}
+.cmp table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cmp th:last-child{background:var(--ink);color:var(--bg)}
+.cmp td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp td:last-child{background:var(--card);color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:44px}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--ink);transform:translateY(-3px)}
+.card span{font-size:12px;font-weight:700;color:var(--muted)}
+.card h3{color:var(--ink);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.card p{font-size:14px;color:var(--muted)}
+.card em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-top:auto;padding-top:10px}
+.list{list-style:none;margin-top:36px;max-width:760px}
+.list li{border-top:1px solid var(--line);padding:16px 0;color:var(--ink)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.chips button{border:1px solid var(--line);background:var(--card);padding:12px 20px;font-size:13px;font-weight:500;transition:border-color .2s,transform .2s}
+.chips button:hover{border-color:var(--ink);transform:translateY(-2px)}
+dialog{margin:auto;width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--text);border:1px solid var(--ink);padding:32px;animation:unfoldDialog .5s cubic-bezier(.22,1,.36,1) forwards}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog h3{color:var(--ink);font-size:18px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+dialog small{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+dialog code{display:block;background:var(--card);border:1px solid var(--line);padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);overflow-x:auto;white-space:pre-wrap}
+dialog a.go{text-decoration:underline;text-underline-offset:4px;color:var(--ink);overflow-wrap:anywhere}
+dialog .x{position:absolute;top:10px;right:14px;font-size:26px}
+.contact{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 40px;margin-top:44px}
+.contact li{border-top:1px solid var(--line);padding:22px 0 30px}
+.contact small{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.contact a,.contact p{color:var(--ink);font-size:17px;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid var(--line);padding:24px 7.8vw;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+footer a:hover{color:var(--ink)}
+
+/* Slow Unfolding / Sliding Animations */
+@keyframes unfoldSlide{
+  0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(28px)}
+  82%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+  100%{opacity:1;clip-path:none;transform:none}
+}
+@keyframes tabUnfold{
+  0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(20px)}
+  85%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+  100%{opacity:1;clip-path:none;transform:none}
+}
+@keyframes unfoldDialog{
+  0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(18px)}
+  100%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+}
+
+.unfold-wrap .eyebrow{opacity:0;transform:translateX(-14px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.unfold-wrap.in .eyebrow{opacity:1;transform:none}
+.unfold-wrap.in .eyebrow::before{transform:scaleX(1)}
+.unfold-wrap h1,.unfold-wrap h2,.unfold-wrap .intro,.unfold-wrap .tabs,.unfold-wrap .cta,.unfold-wrap .stats,.unfold-wrap .cmp{opacity:0}
+.unfold-wrap.in h1,.unfold-wrap.in h2{animation:unfoldSlide .9s cubic-bezier(.22,1,.36,1) .08s forwards}
+.unfold-wrap.in .intro{animation:unfoldSlide .9s cubic-bezier(.22,1,.36,1) .18s forwards}
+.unfold-wrap.in .tabs,.unfold-wrap.in .cta{animation:unfoldSlide .85s cubic-bezier(.22,1,.36,1) .28s forwards}
+.unfold-wrap.in .stats{animation:unfoldSlide .9s cubic-bezier(.22,1,.36,1) .22s forwards}
+.unfold-wrap.in .cmp{animation:unfoldSlide .95s cubic-bezier(.22,1,.36,1) .32s forwards}
+
+.unfold-stagger .card,.unfold-stagger li,.unfold-stagger button{
+  opacity:0;
+  animation:tabUnfold .82s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 80ms) forwards;
+}
+
+/* REGISTRATION POPUP (Connected to Google Apps Script) */
+.registration-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.registration-overlay.active{display:flex}
+.registration-modal{position:relative;width:min(580px,calc(100vw - 32px));max-height:90vh;overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid var(--ink);border-radius:0;padding:32px;box-shadow:none;animation:unfoldDialog .5s cubic-bezier(.22,1,.36,1) forwards}
+.registration-modal h2{color:var(--ink);font-size:18px;line-height:1.3;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 28px 6px 0}
+.registration-subtitle{font-size:14px;color:var(--muted);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.registration-close{position:absolute;top:10px;right:14px;font-size:26px;color:var(--ink);background:none;border:0;cursor:pointer}
+.registration-modal form > label:not(.registration-consent){display:block;font-size:13px;font-weight:650;color:var(--ink);margin:11px 0 5px}
+.registration-modal label span{color:var(--muted);font-weight:400}
+.registration-modal input:not([type="checkbox"]),.registration-modal select,.registration-modal textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);padding:9px 10px;font:13px Inter,system-ui,sans-serif;outline:none}
+.registration-modal input:focus,.registration-modal select:focus,.registration-modal textarea:focus{border-color:var(--ink)}
+.registration-modal textarea{resize:vertical;min-height:48px}
+.registration-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.registration-row label{display:block;font-size:13px;font-weight:650;color:var(--ink);margin:11px 0 5px}
+.registration-consent{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-size:11px;line-height:1.5;color:var(--text)}
+.registration-consent input{margin-top:3px;flex-shrink:0}
+.registration-submit{width:100%;padding:13px;border:0;border-radius:0;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+.registration-submit span{margin-left:10px;color:inherit}
+.registration-submit:disabled{opacity:.6;cursor:wait}
+.registration-status{text-align:center;font-size:12px;margin-top:10px}
+.registration-footer{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:11px;margin-top:17px;text-align:center}
+.registration-footer span{height:1px;background:var(--line);flex:1}
+@media(max-width:480px){
+  .registration-modal{padding:24px 19px;max-height:90vh}
+  .registration-row{gap:10px}
+  .registration-modal input:not([type="checkbox"]),.registration-modal select{padding:9px 7px;font-size:12px}
+}
+
+@media(max-width:1240px){
+ nav{display:none;position:fixed;top:var(--head);left:0;right:0;transform:none;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 6vw 18px;max-height:calc(100vh - var(--head));overflow:auto}
+ nav.open{display:flex}nav a{padding:13px 0;align-self:flex-start}#menu{display:grid}}
+@media(max-width:1100px){.grid.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){:root{--head:68px}header{padding:0 16px}.brand .m{width:38px;height:46px}.brand i{margin:0 14px}.brand .w{width:120px}.tools{gap:6px;padding-left:10px}.wrap{padding:0 16px}.grid.four{grid-template-columns:1fr}.page{padding:64px 0}footer{padding:24px 16px;flex-direction:column;gap:8px;text-align:center}.tabs{width:100%}.tabs button{padding:14px 16px;flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.eyebrow::before{transform:scaleX(1)}.unfold-wrap .eyebrow,.unfold-wrap h1,.unfold-wrap h2,.unfold-wrap .intro,.unfold-wrap .tabs,.unfold-wrap .cta,.unfold-wrap .stats,.unfold-wrap .cmp,.unfold-stagger .card,.unfold-stagger li,.unfold-stagger button{opacity:1;transform:none;clip-path:none}}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="mark" viewBox="0 0 366.6 438.9"><path fill="currentColor" fill-rule="evenodd" d="M211.5 151.4L209.9 150.1L85.8 149.9L82.8 152.2L81.1 157.0L81.5 174.2L83.4 175.4L188.2 175.0L206.2 157.8ZM73.8 94.1L105.9 125.0L204.8 125.2L231.8 151.4L196.2 187.2L118.0 187.9L74.2 232.4L74.4 276.4L113.9 239.9L146.2 208.4L147.5 205.9L147.8 200.0L148.6 199.4L216.0 261.5L251.1 262.0L366.6 349.5L247.1 236.8L241.6 234.4L211.1 208.1L211.9 207.0L222.0 206.6L277.2 151.9L274.1 147.9L217.8 94.1ZM57.2 0.0L51.4 90.6L26.5 111.9L0.0 136.8L48.5 112.8L49.6 113.4L50.6 281.9L57.2 438.9L63.6 235.9L63.9 188.6L62.2 93.1Z"/></symbol><symbol id="word" viewBox="0 0 706.5 46.5"><path fill="currentColor" fill-rule="evenodd" d="M650.1 8.4L650.0 20.2L658.5 27.6L692.1 27.6L695.6 30.6L695.4 34.2L692.0 37.0L650.5 37.0L650.4 46.4L697.8 46.4L706.2 38.5L706.5 26.0L698.6 18.8L665.4 18.5L661.9 16.5L660.9 14.9L661.5 11.8L664.6 9.6L705.2 9.6L706.2 8.1L705.8 0.4L658.8 0.1ZM565.4 0.1L564.2 1.5L564.2 45.2L565.1 46.4L574.4 46.4L575.6 45.2L575.6 1.2L574.5 0.1ZM503.6 0.5L503.4 8.8L504.2 9.6L523.9 10.1L524.0 45.4L524.9 46.5L534.9 46.1L535.5 10.5L536.6 9.6L555.5 9.6L556.4 8.4L556.2 0.8ZM372.6 1.0L369.2 8.5L370.0 9.8L415.5 9.6L417.9 11.6L418.9 14.8L417.0 17.4L414.2 18.5L365.8 18.9L358.4 36.5L359.9 46.1L366.9 45.9L373.2 29.5L375.0 27.8L394.6 27.9L417.8 46.2L432.4 46.0L412.2 28.8L413.2 27.8L421.4 27.4L429.8 18.9L429.6 8.9L421.1 0.6L373.9 0.1ZM641.5 0.4L593.8 0.5L585.0 9.5L585.1 37.6L594.5 46.4L641.1 46.2L641.6 37.6L640.8 37.0L599.1 36.5L595.6 32.6L595.6 13.6L599.6 9.6L641.2 9.5ZM438.2 9.5L438.2 37.1L447.8 46.4L487.1 46.4L496.8 37.2L496.8 9.6L487.4 0.1L447.9 0.1ZM449.1 13.2L452.9 9.6L481.9 9.9L486.0 14.6L485.6 33.5L481.6 36.9L452.4 36.6L448.9 32.6ZM352.9 0.8L348.0 0.0L297.9 0.4L297.6 45.9L352.4 46.1L352.9 37.6L352.0 37.0L310.1 37.0L308.8 35.6L308.9 28.6L309.9 27.6L343.2 27.6L350.4 18.8L310.4 18.5L308.9 17.4L308.9 10.6L310.0 9.6L352.1 9.5L352.9 8.2ZM288.4 8.5L279.4 0.2L228.9 0.4L228.5 8.6L229.4 9.6L274.4 9.5L277.4 12.9L277.8 14.8L274.1 18.5L228.9 18.8L228.6 45.9L239.2 45.9L239.6 29.0L240.9 27.9L280.1 27.5L288.4 20.0ZM147.4 45.2L147.8 46.4L160.4 46.1L183.6 13.5L185.0 12.9L208.5 46.0L221.9 45.8L191.1 1.4L189.4 0.0L180.4 0.0L178.6 0.8ZM83.8 0.8L84.1 46.1L139.0 46.0L139.4 37.6L138.4 36.9L96.1 37.0L95.0 35.9L95.1 29.0L96.2 27.6L129.4 27.6L136.2 19.6L135.6 18.5L96.5 18.5L95.1 17.1L95.8 9.8L138.4 9.6L139.5 8.6L139.0 0.2ZM0.0 37.6L0.9 45.8L8.2 46.2L17.2 27.8L36.4 27.6L60.9 46.2L74.9 46.2L75.0 45.1L54.9 28.6L55.6 27.8L63.4 27.4L71.6 20.4L71.9 9.0L65.1 2.0L62.1 0.1L16.8 0.2L12.9 8.0L13.2 9.6L58.0 9.6L60.9 12.5L61.4 15.1L57.5 18.5L8.8 18.6Z"/></symbol></svg>
+
+<header>
+  <a class="brand" href="index.html#home" aria-label="Reaperotics home"><svg class="m"><use href="#mark"/></svg><i></i><svg class="w"><use href="#word"/></svg></a>
+  <nav id="nav">
+    <a href="index.html#overview">home</a>
+    <a href="index.html#about">about</a>
+    <a href="index.html#domains">domains</a>
+    <a class="on" href="internship.html">internships</a>
+    <a href="index.html#people">people</a>
+    <a href="#why">why us</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <div class="tools"><button id="theme" type="button" aria-label="Toggle theme"><span></span></button><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#8801;</button></div>
+</header>
+
+<main>
+<section id="top" class="page top"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Internship</p>
+  <h1>Learn by building</h1>
+  <p class="intro">Reaperotics internships are 96 days of hands-on engineering: real projects, free industry tools and mentor reviews, ending in a capstone you present on Demo Day. Seven domains. Choose yours.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Internship domain"></div>
+</div></section>
+
+<section id="program" class="page"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Internship programme</p>
+  <h2 id="ptitle"></h2>
+  <p class="intro" id="pdesc"></p>
+  <div class="grid four unfold-stagger" id="levels"></div>
+</div></section>
+
+<section id="outcomes" class="page"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Internship outcomes</p>
+  <h2>What you leave with</h2>
+  <ul class="list unfold-stagger" id="out"></ul>
+</div></section>
+
+<section id="applications" class="page"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Applications</p>
+  <h2>Where these skills are used</h2>
+  <div class="grid unfold-stagger" id="apps"></div>
+</div></section>
+
+<section id="toolkit" class="page"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Toolkit</p>
+  <h2>Every tool is free</h2>
+  <p class="intro">Use the browser tools first if your laptop is low-end. Select a tool to see how to install it. Setup is done together in Week 1.</p>
+  <div class="chips unfold-stagger" id="tools"></div>
+</div></section>
+
+<section id="why" class="page"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Why Reaperotics</p>
+  <h2>Not just another internship</h2>
+  <p class="intro">Most internships hand you a certificate and some lecture videos. We hand you a portfolio, a real engineering workflow and the confidence to build. Here is the difference.</p>
+  <div class="stats">
+    <div><b>96</b><span>Days of building</span></div>
+    <div><b>7</b><span>Engineering domains</span></div>
+    <div><b>3 + 1</b><span>Milestones and a capstone</span></div>
+    <div><b>0</b><span>Hardware to buy</span></div>
+    <div><b>100%</b><span>Online, mentor-guided</span></div>
+  </div>
+  <div class="cmp"><table>
+    <tr><th>What matters</th><th>Typical internship</th><th>Reaperotics</th></tr>
+    <tr><td>How you learn</td><td>Watch recorded lectures</td><td>Build something every day. Each day adds to a project that grows week by week</td></tr>
+    <tr><td>Cost of kit</td><td>Buy a kit or pay lab fees</td><td>Zero hardware. Everything runs in simulation on an ordinary laptop</td></tr>
+    <tr><td>Tools</td><td>Toy examples or paid software</td><td>The free tools professionals use: PX4, ROS 2, PyTorch, Yosys, KiCad, FreeCAD and more</td></tr>
+    <tr><td>Guidance</td><td>A group chat and a few doubt sessions</td><td>Mentor reviews at every milestone, doubt clearing and a mock interview</td></tr>
+    <tr><td>Projects</td><td>One small project at the end, often copied</td><td>Three milestones and a capstone, each one tested, measured and documented</td></tr>
+    <tr><td>Testing</td><td>Only the case that works</td><td>You break your own design on purpose to find its limits</td></tr>
+    <tr><td>What you finish with</td><td>A certificate</td><td>Certificate, GitHub portfolio, resume entries after every milestone, a case study and a Demo Day</td></tr>
+    <tr><td>What comes next</td><td>The course simply ends</td><td>A real-build plan: parts, wiring, safety checks and rules, ready for hardware</td></tr>
+  </table></div>
+</div></section>
+
+<section id="contact" class="page"><div class="wrap unfold-wrap">
+  <p class="eyebrow">Contact</p>
+  <h2>Join the next batch</h2>
+  <p class="intro">Register your interest and we will reply with dates, fees and the next steps.</p>
+  <a class="cta" id="reg" href="#contact">Register now <b>&rarr;</b></a>
+  <ul class="contact unfold-stagger">
+    <li style="--i:0"><small>Address</small><p>Reaperotics<br>Vuda Colony, Kurmanapalem, Visakhapatnam</p></li>
+    <li style="--i:1"><small>Email</small><a href="mailto:reaperotics@gmail.com">reaperotics@gmail.com</a></li>
+    <li style="--i:2"><small>Phone</small><a href="tel:+918985734542">+91 89857 34542</a></li>
+  </ul>
+</div></section>
+</main>
+
+<dialog id="dlg"><button class="x" id="dx" aria-label="Close">&times;</button><div id="dbody"></div></dialog>
+
+<!-- REGISTRATION POPUP (Connected to Google Apps Script) -->
+<div class="registration-overlay" id="registrationOverlay" role="dialog" aria-modal="true" aria-labelledby="regHeading">
+  <div class="registration-modal">
+    <button class="registration-close" id="closeRegistration" type="button" aria-label="Close">&times;</button>
+    <h2 id="regHeading">INTERNSHIP REGISTRATION</h2>
+    <p class="registration-subtitle">Tell us a little about yourself.</p>
+
+    <form id="registrationForm">
+      <label>Full name *</label>
+      <input type="text" name="fullName" placeholder="Your full name" required>
+
+      <label>Email address *</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>WhatsApp number *</label>
+      <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" pattern="[+]?[0-9\s()-]{10,18}" required>
+
+      <label>College / Institution *</label>
+      <input type="text" name="college" placeholder="Your college name" required>
+
+      <div class="registration-row">
+        <div>
+          <label>Degree</label>
+          <select name="degree">
+            <option>B.Tech</option>
+            <option>B.E.</option>
+            <option>M.Tech</option>
+            <option>Diploma</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Current year</label>
+          <select name="year">
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+            <option>Postgraduate</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Interested internship domain *</label>
+      <select name="domain" id="regDomainSelect" required>
+        <option value="VLSI Engineering">VLSI Engineering</option>
+        <option value="Embedded Systems">Embedded Systems</option>
+        <option value="UAV and Drones">UAV and Drones</option>
+        <option value="Robotics">Robotics</option>
+        <option value="Computer Vision">Computer Vision</option>
+        <option value="Wireless Communication">Wireless Communication</option>
+        <option value="CAD and Simulation">CAD and Simulation</option>
+        <option value="AI and Software">AI and Software</option>
+        <option value="Enterprise Tools">Enterprise Tools</option>
+      </select>
+
+      <label>Anything you'd like us to know? <span>(Optional)</span></label>
+      <textarea name="message" rows="2" placeholder="Your interests, experience or questions..."></textarea>
+
+      <label class="registration-consent">
+        <input type="checkbox" name="consent" required>
+        <span>I agree to be contacted by REAPEROTICS regarding this application.</span>
+      </label>
+
+      <button type="submit" class="registration-submit">
+        SUBMIT APPLICATION <span>&rarr;</span>
+      </button>
+
+      <p class="registration-status" id="registrationStatus" aria-live="polite"></p>
+
+      <div class="registration-footer">
+        <span></span>
+        We will contact you with the next steps.
+        <span></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer><span>&copy; 2026 Reaperotics. All rights reserved.</span><a href="#top">Back to top &uarr;</a></footer>
+
+<script>
+var D={
+vlsi:{tab:"VLSI",formVal:"VLSI Engineering",name:"VLSI Internship",desc:"Go from digital logic to a chip layout. You write Verilog, verify it, synthesise it and take a design all the way from RTL to GDSII using the open-source SkyWater sky130 process.",
+levels:[["Cadet","Weeks 1–3","Digital logic, Verilog and clocked design."],["Designer","Weeks 4–8","State machines, verification, datapaths, UART, SPI and AXI."],["Engineer","Weeks 9–13","Synthesis, timing, clock crossings, CMOS circuits and layout."],["Chip Maker","Weeks 14–16","Automated RTL-to-GDSII, your capstone and Demo Day."]],
+out:["Design, simulate and verify digital blocks in Verilog","Write self-checking testbenches, including Python (cocotb) tests","Synthesise a design and read timing reports","Run a complete RTL-to-GDSII flow on an open process","A capstone project on GitHub with a layout you can show","Completion certificate and a portfolio poster"],
+apps:[["Chip design","Front-end RTL design for SoCs and custom silicon."],["Verification","Testbench and coverage work, the largest team in most chip companies."],["FPGA engineering","Prototyping and acceleration with the same RTL skills."],["Physical design","Timing closure, floorplanning and layout."]],
+tools:[["EDA Playground","Browser Verilog simulation","https://edaplayground.com","Nothing to install. Create a free account and run Verilog in your browser.","Best first stop on a low-end laptop."],
+["Icarus Verilog + GTKWave","Local simulation and waveforms","https://steveicarus.github.io/iverilog/","Ubuntu or WSL:\nsudo apt install iverilog gtkwave","Run iverilog to compile and vvp to simulate, then open the .vcd file in GTKWave."],
+["Verilator","Fast simulation and linting","https://www.veripool.org/verilator/","Ubuntu or WSL:\nsudo apt install verilator","Run verilator --lint-only on your files to catch mistakes early."],
+["cocotb","Verification with Python","https://www.cocotb.org","pip install cocotb","Needs Python 3 and a simulator such as Icarus."],
+["Yosys","Open-source synthesis","https://yosyshq.net/yosys/","Ubuntu or WSL:\nsudo apt install yosys","Use it to turn your Verilog into a gate-level netlist and read the cell count."],
+["OpenSTA","Static timing analysis","https://github.com/The-OpenROAD-Project/OpenSTA","Follow the build steps in the repository README.","Needs a netlist, a timing library and clock constraints."],
+["ngspice + Xschem","Circuit simulation and schematics","https://ngspice.sourceforge.io","Ubuntu or WSL:\nsudo apt install ngspice xschem","Xschem draws the schematic and ngspice simulates it."],
+["Magic + Netgen + KLayout","Layout, DRC, LVS and GDS viewing","https://github.com/RTimothyEdwards/magic","Ubuntu or WSL:\nsudo apt install magic netgen klayout","Magic for drawing and DRC, Netgen for LVS, KLayout for viewing GDS."],
+["OpenLane / LibreLane + sky130","RTL-to-GDSII flow","https://github.com/The-OpenROAD-Project/OpenLane","Follow the official install guide. It usually needs Docker or Nix.","We provide a prepared environment if installation is hard on your machine."],
+["Git + GitHub + VS Code","Version control and editor","https://git-scm.com","Ubuntu or WSL:\nsudo apt install git\nInstall VS Code from code.visualstudio.com","You will keep a daily journal repo from Day 2."]]},
+emb:{tab:"Embedded",formVal:"Embedded Systems",name:"Embedded Internship",desc:"Learn firmware the way professionals do it. You work with microcontrollers, sensors, timers, buses, an RTOS and WiFi, and build one device, Sentinel, that grows through the programme.",
+levels:[["Spark","Weeks 1–3","Electricity, C for firmware, GPIO, timers, interrupts and PWM."],["Builder","Weeks 4–8","Sensors, serial communication, I2C, SPI, firmware design and testing."],["Engineer","Weeks 9–13","ARM Cortex-M, DMA, RTOS, WiFi and MQTT, power and reliability."],["Product Maker","Weeks 14–16","Professional workflow, capstone build and Demo Day."]],
+out:["Write firmware from direct register control up to RTOS tasks","Read sensors, filter noisy data and talk over UART, I2C and SPI","Connect a device to the cloud with WiFi and MQTT","Test firmware with host unit tests, static analysis and CI","A capstone with a KiCad schematic, firmware repo and demo video","Completion certificate and a portfolio poster"],
+apps:[["Consumer devices","Appliances, wearables and smart home products."],["IoT and agriculture","Connected sensors, loggers and controllers."],["Robotics and drones","Flight and motor control firmware."],["Industrial and medical","Reliable devices that run for years unattended."]],
+tools:[["Wokwi","Browser simulator for Arduino, ESP32 and Pico","https://wokwi.com","Nothing to install. Open the site and start a new project.","Use its logic analyzer export to check your timing."],
+["VS Code + PlatformIO","Editor and build system","https://platformio.org","Install VS Code, then add the PlatformIO IDE extension from the Extensions tab.","Create each project from a PlatformIO board template."],
+["Compilers (avr-gcc, Arm GNU, Pico SDK)","The compilers behind the boards","https://github.com/raspberrypi/pico-sdk","Ubuntu or WSL:\nsudo apt install gcc-avr gcc-arm-none-eabi","PlatformIO installs most of these for you."],
+["Renode and QEMU","Emulators for Arm boards","https://renode.io","Ubuntu or WSL:\nsudo apt install qemu-system-arm\nDownload Renode from its website.","Used for bare-metal work in Weeks 9 and 10."],
+["GDB","Debugging","https://www.sourceware.org/gdb/","Ubuntu or WSL:\nsudo apt install gdb-multiarch","You will step through startup code with it."],
+["GTKWave / PulseView","Logic-analyzer captures","https://sigrok.org/wiki/PulseView","Ubuntu or WSL:\nsudo apt install pulseview gtkwave","Open the captures exported from Wokwi."],
+["KiCad","Schematics and bill of materials","https://www.kicad.org","Ubuntu or WSL:\nsudo apt install kicad","Used in Week 14 for the Sentinel schematic."],
+["Python","Test scripts and serial tools","https://www.python.org","Ubuntu or WSL:\nsudo apt install python3 python3-pip","Install pyserial for serial tools."],
+["Git + GitHub + Actions","Version control and automatic tests","https://docs.github.com/actions","Ubuntu or WSL:\nsudo apt install git","Actions builds and tests your firmware on every push."],
+["cppcheck, clang-tidy, Unity","Quality tools and C unit tests","https://github.com/ThrowTheSwitch/Unity","Ubuntu or WSL:\nsudo apt install cppcheck clang-tidy\nGet Unity from its GitHub page.","Unity tests your logic on the laptop, without a board."],
+["Node-RED + MQTT test broker","Cloud side of Sentinel","https://nodered.org","Needs Node.js. Then:\nnpm install -g node-red\nBroker: test.mosquitto.org","Never send private data to a public test broker."]]},
+uav:{tab:"UAV and Drone",formVal:"UAV and Drones",name:"UAV and Drone Internship",desc:"Fly first, then understand and design. You fly real flight software (PX4 and ArduPilot) in simulation, tune it, automate it, then design your own drone in 3D and fly that too. No drone to buy.",
+levels:[["Pilot","Weeks 1–4","Fly in simulation, read flight logs, learn how a drone flies and design your own. Milestone 1: a complete design sheet."],["Controller","Weeks 5–8","Sensors, PID tuning, autonomous missions and failsafes. Milestone 2: a tuned, autonomous drone with failure tests."],["Designer","Weeks 9–13","Propulsion, FreeCAD design, your own drone flying in Gazebo, fixed-wing and VTOL. Milestone 3: a design report."],["Mission Maker","Weeks 14–16","Camera payloads, survey paths, safety case, capstone and a real-build plan."]],
+out:["Fly, log and analyse flights in PX4 and ArduPilot simulation","Tune a flight controller and measure overshoot and settling time","Plan autonomous missions with failsafes and geofences","Design a drone in FreeCAD and fly it as a custom aircraft in Gazebo","A capstone mission drone with a real-build plan and India regulation notes","Completion certificate, resume entries and a portfolio poster"],
+apps:[["Aerial survey and mapping","Autonomous coverage of land, farms and sites."],["Inspection and delivery","Payload drones for power lines, towers and parcels."],["Agriculture","Crop monitoring and spraying missions."],["Defence and research","Fixed-wing, VTOL and multi-drone systems."]],
+tools:[["PX4 + Gazebo SITL","Flight software and simulator","https://docs.px4.io","Ubuntu or WSL:\ngit clone https://github.com/PX4/PX4-Autopilot.git --recursive\nbash ./PX4-Autopilot/Tools/setup/ubuntu.sh","Then run make px4_sitl gz_x500 to take off in simulation."],
+["QGroundControl","Ground control station","https://qgroundcontrol.com","Download the installer or AppImage from the website.","It connects to the simulator automatically. Plan missions here."],
+["Mission Planner","ArduPilot ground control","https://ardupilot.org/planner","Download the Windows installer from the ArduPilot site.","Windows only. Use QGroundControl on Linux or Mac."],
+["PX4 Flight Review","Flight log analysis","https://review.px4.io","Nothing to install. Upload your .ulg log in the browser.","Your Day 5 log analysis starts here."],
+["FreeCAD","3D design of your frame","https://www.freecad.org","Ubuntu or WSL:\nsudo apt install freecad\nWindows: use the installer.","Used in Weeks 10 and 11 to find mass and balance point."],
+["Python + MAVSDK","Short automation scripts","https://mavsdk.mavlink.io","pip install mavsdk pymavlink","Needs Python 3. Scripts stay short and simple."]]},
+rob:{tab:"Robotics",formVal:"Robotics",name:"Robotics Internship",desc:"Build a robot from its body to its brain. You use ROS 2, the platform used across the robotics industry, to describe, drive, map, navigate and then give your robot an arm and eyes. Everything runs in light simulation.",
+levels:[["Starter","Weeks 1–4","Drive your first robot, write its body in URDF, add motion, lidar and camera. Milestone 1: your robot driving a course."],["Navigator","Weeks 5–8","Frames, mapping, localization and Nav2. Milestone 2: an autonomous delivery robot."],["Manipulator","Weeks 9–13","Arm kinematics, MoveIt 2, vision and a mobile manipulator. Milestone 3: a robot that fetches and delivers an object."],["System Maker","Weeks 14–16","Behavior trees, safety, performance and your capstone robot system."]],
+out:["Describe a robot in URDF and drive it in Gazebo","Map a world and make the robot find itself with SLAM and AMCL","Send navigation goals and build a patrol or delivery route","Plan arm motions and pick and place with MoveIt 2","Find objects with OpenCV and combine arm, camera and base into one robot","Completion certificate, resume entries and a portfolio poster"],
+apps:[["Warehouse and delivery","Autonomous carts and delivery robots."],["Service robots","Hospitals, hotels and homes."],["Industrial automation","Pick and place and mobile manipulators."],["Research and education","The same ROS 2 stack used in labs worldwide."]],
+tools:[["ROS 2","Robot software platform","https://docs.ros.org","Ubuntu 24.04 or WSL2:\nFollow the ROS 2 Jazzy install guide, then:\nsudo apt install ros-jazzy-desktop","Windows users: use WSL2 with Ubuntu 24.04."],
+["Gazebo","Robot simulator","https://gazebosim.org","Ubuntu or WSL:\nsudo apt install ros-jazzy-ros-gz","We use light worlds that run on an ordinary laptop."],
+["RViz2 + rqt","Visualization and debugging","https://docs.ros.org","Included in ros-jazzy-desktop. Run rviz2 or rqt.","Use RViz2 to see lidar, maps and transforms."],
+["Nav2 + SLAM Toolbox","Mapping and navigation","https://docs.nav2.org","Ubuntu or WSL:\nsudo apt install ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox","Used from Week 5 to Week 8."],
+["MoveIt 2","Arm motion planning","https://moveit.ai","Ubuntu or WSL:\nsudo apt install ros-jazzy-moveit","Used from Week 9 for your arm."],
+["OpenCV + Python","Vision and scripting","https://opencv.org","pip install opencv-python numpy","Used in Week 11 to find coloured objects."]]},
+cv:{tab:"Computer Vision",formVal:"Computer Vision",name:"Computer Vision Internship",desc:"Start with pixels and finish with a deployed app. You learn classical vision, then deep learning, then train your own detector on a dataset you label yourself. Training runs on free cloud notebooks.",
+levels:[["Seer","Weeks 1–4","Pixels, edges, contours, colour tracking and features. Milestone 1: a classical vision tool."],["Learner","Weeks 5–8","Classifiers, CNNs and transfer learning. Milestone 2: an image classifier with a full report."],["Detector","Weeks 9–13","Detection, your own labelled dataset, YOLO training, segmentation and tracking. Milestone 3: your own detector with tracking."],["Deployer","Weeks 14–16","Export, speed, web app, free deployment and your capstone app."]],
+out:["Process images and video with OpenCV","Train, evaluate and improve a CNN classifier with a model card","Build and label your own dataset and train a YOLO detector on it","Track objects across video and count things crossing a line","Deploy a working app online for free with Gradio and Hugging Face Spaces","Completion certificate, resume entries and a portfolio poster"],
+apps:[["Retail and traffic","Counting people and vehicles."],["Agriculture and health","Leaf disease and image screening."],["Manufacturing","Visual inspection and quality checks."],["Robotics and drones","Perception for machines that move."]],
+tools:[["Python + OpenCV","Image processing","https://opencv.org","pip install opencv-python numpy matplotlib","Needs Python 3. Used from Day 1."],
+["PyTorch","Deep learning","https://pytorch.org","Pick your system on the website, then copy the pip command it shows.","Colab already has it installed."],
+["Google Colab","Free GPU notebooks","https://colab.research.google.com","Nothing to install. Sign in with a Google account.","Choose Runtime, then Change runtime type, then a GPU."],
+["Ultralytics YOLO","Detection and segmentation","https://docs.ultralytics.com","pip install ultralytics","Used from Week 9 to train your own detector."],
+["Label Studio","Dataset labelling","https://labelstud.io","pip install label-studio\nlabel-studio start","CVAT is a free alternative if you prefer it."],
+["Gradio + Hugging Face Spaces","Web app and free hosting","https://gradio.app","pip install gradio","Deploy the finished app free on Hugging Face Spaces."]]},
+wl:{tab:"Wireless",formVal:"Wireless Communication",name:"Wireless Communication Internship",desc:"Build a radio link from scratch. You generate signals, modulate bits, add real channels and error correction, move to OFDM, then simulate Wi-Fi, LoRa and 5G-style networks. All in software, with free tools.",
+levels:[["Signaller","Weeks 1–4","Waves, spectrum, AM and FM, digital modulation. Milestone 1: a digital radio link with an error-rate curve."],["Link Builder","Weeks 5–8","Path loss, fading, coding and OFDM. Milestone 2: a reliable OFDM link tested in realistic conditions."],["Network Designer","Weeks 9–13","Antennas, MIMO, Wi-Fi and cellular, ns-3 and LoRa. Milestone 3: a simulated wireless network testbed."],["Systems Engineer","Weeks 14–16","Ray-traced channels, 5G-style links, security, capstone and a hardware plan."]],
+out:["Build a transmitter and receiver and measure bit error rate against SNR","Work out link budgets and range for real links","Build an OFDM link with coding that survives fading","Read real Wi-Fi packets in Wireshark and simulate networks in ns-3","Design an IoT network with LoRa for a campus or a farm","Completion certificate, resume entries and a portfolio poster"],
+apps:[["Telecom and 5G","Radio design for cellular and Wi-Fi."],["IoT networks","Low-power sensing for farms and campuses."],["Defence and satellite","Reliable links under noise and interference."],["Research","Channel modelling and software radio."]],
+tools:[["GNU Radio","Radio design with visual blocks","https://www.gnuradio.org","Ubuntu or WSL:\nsudo apt install gnuradio","Run gnuradio-companion to open the block editor."],
+["Python + NumPy, SciPy","Analysis and plots","https://numpy.org","pip install numpy scipy matplotlib","Needs Python 3."],
+["Wireshark","Packet analysis","https://www.wireshark.org","Ubuntu or WSL:\nsudo apt install wireshark\nWindows: use the installer.","You work with sample capture files, no live network needed."],
+["ns-3","Network simulation","https://www.nsnam.org","Download the release from the website, then:\n./ns3 configure --enable-examples\n./ns3 build","Needs g++ and cmake. Use Ubuntu or WSL."],
+["Sionna","Realistic channels and 5G-style links","https://nvlabs.github.io/sionna/","pip install sionna","Run it on a free cloud notebook such as Colab."],
+["Inspectrum","Viewing recorded radio signals","https://github.com/miek/inspectrum","Ubuntu or WSL:\nsudo apt install inspectrum","Used with free recorded signal files in Week 14."]]},
+cad:{tab:"CAD and Product",formVal:"CAD and Simulation",name:"CAD and Product Design Internship",desc:"Go from sketch to a manufacturable product. You learn parametric CAD, assemblies, drawings, mechanisms and strength analysis, then design a complete desktop robot arm with electronics and a manufacturing package.",
+levels:[["Sketcher","Weeks 1–4","Sketches, solids, parametric design, assemblies and drawings. Milestone 1: a complete product with drawings and a parts list."],["Mechanic","Weeks 5–8","Linkages, gears, motors, bearings and strength analysis. Milestone 2: a powered mechanism with analysis."],["Product Designer","Weeks 9–13","The desktop robot arm: structure, gripper, KiCad electronics and a manufacturing package. Milestone 3."],["Showcase","Weeks 14–16","Drone frames and rovers, your capstone product, Blender renders and a portfolio page."]],
+out:["Model parametric parts and assemblies that never break when edited","Produce engineering drawings with dimensions and tolerances","Check a design for strength with FEM and improve it","Design a circuit board in KiCad and fit it into your model","Prepare parts for 3D printing and laser cutting with a bill of materials","Completion certificate, resume entries and a rendered portfolio"],
+apps:[["Product design","Consumer devices and enclosures."],["Mechanical engineering","Mechanisms, gears and drive systems."],["Robotics and drones","Frames, arms and chassis."],["Manufacturing and startups","From idea to a buildable package."]],
+tools:[["FreeCAD","Parametric 3D design, drawings and FEM","https://www.freecad.org","Ubuntu or WSL:\nsudo apt install freecad\nWindows or Mac: use the installer.","TechDraw makes drawings and FEM runs strength analysis."],
+["Onshape (free plan)","Browser CAD","https://www.onshape.com","Nothing to install. Create a free account.","Good on a low-end laptop. Free plan models are public."],
+["CalculiX","Strength solver for FreeCAD FEM","https://www.calculix.de","Ubuntu or WSL:\nsudo apt install calculix-ccx","FreeCAD calls it for your analysis."],
+["KiCad","Schematic and circuit board","https://www.kicad.org","Ubuntu or WSL:\nsudo apt install kicad","Used in Week 11 for the arm's controller board."],
+["Blender","Rendering and animation","https://www.blender.org","Download from the website, or on Ubuntu:\nsudo snap install blender --classic","Used in Week 16 for renders and exploded animations."],
+["PrusaSlicer / Cura","Print preparation","https://github.com/prusa3d/PrusaSlicer","Download the installer from the releases page.","Slice your parts and check orientation before printing."]]}
+};
+
+var keys=Object.keys(D),cur='vlsi',$=function(i){return document.getElementById(i)};
+var ALIAS={vlsi:'vlsi',emb:'emb',embedded:'emb',uav:'uav',rob:'rob',robotics:'rob',cv:'cv',ai:'cv',wl:'wl',wireless:'wl',cad:'cad'};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+$('tabs').innerHTML=keys.map(function(k){return '<button role="tab" aria-selected="false" data-k="'+k+'">'+D[k].tab+'</button>'}).join('');
+
+function retriggerUnfold(wrapEl){
+  if(!wrapEl)return;
+  wrapEl.classList.remove('in');
+  void wrapEl.offsetWidth;
+  wrapEl.classList.add('in');
+}
+
+function show(k,animateSwitch){
+  if(!D[k])k=ALIAS[k]||'vlsi';
+  cur=k;var d=D[k];
+  document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===k)});
+  $('ptitle').textContent=d.name;$('pdesc').textContent=d.desc;
+  $('levels').innerHTML=d.levels.map(function(l,i){return '<article class="card" style="--i:'+i+'"><span>Level 0'+(i+1)+'</span><h3>'+l[0]+'</h3><p>'+l[2]+'</p><em>'+l[1]+'</em></article>'}).join('');
+  $('out').innerHTML=d.out.map(function(o,i){return '<li style="--i:'+i+'">'+o+'</li>'}).join('');
+  $('apps').innerHTML=d.apps.map(function(a,i){return '<article class="card" style="--i:'+i+'"><h3>'+a[0]+'</h3><p>'+a[1]+'</p></article>'}).join('');
+  $('tools').innerHTML=d.tools.map(function(t,i){return '<button type="button" data-i="'+i+'" style="--i:'+i+'">'+t[0]+'</button>'}).join('');
+  try{history.replaceState(null,'','#'+k)}catch(e){}
+  if(animateSwitch){
+    retriggerUnfold(document.querySelector('#program .unfold-wrap'));
+  }
+}
+
+$('tabs').onclick=function(e){if(e.target.dataset.k)show(e.target.dataset.k,true)};
+$('tools').onclick=function(e){var b=e.target.closest('button');if(!b)return;var t=D[cur].tools[b.dataset.i];
+  $('dbody').innerHTML='<h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><small>How to install</small><code>'+esc(t[3])+'</code><small>Tip</small><p>'+esc(t[4])+'</p><small>Official link</small><a class="go" href="'+t[2]+'" target="_blank" rel="noopener">'+t[2]+'</a>';
+  $('dlg').showModal()};
+$('dx').onclick=function(){$('dlg').close()};
+$('dlg').onclick=function(e){if(e.target===this)this.close()};
+
+var h=location.hash.slice(1).toLowerCase();
+show(D[h]?h:(ALIAS[h]||'vlsi'),false);
+
+var root=document.documentElement,tb=$('theme'),mb=$('menu'),nv=$('nav');
+function label(){if(!tb)return;var s='Switch to '+(root.dataset.theme==='dark'?'light':'dark')+' theme';tb.title=s;tb.setAttribute('aria-label',s)}label();
+if(tb)tb.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()};
+function menu(o){if(!nv||!mb)return;nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
+if(mb)mb.onclick=function(){menu(!nv.classList.contains('open'))};
+if(nv)nv.onclick=function(e){if(e.target.tagName==='A')menu(false)};
+
+/* Slow Scroll-Unfold Observer */
+(function(){
+  var wraps=[].slice.call(document.querySelectorAll('.unfold-wrap'));
+  if(!('IntersectionObserver' in window)){wraps.forEach(function(w){w.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target);}
+    });
+  },{threshold:0.08});
+  wraps.forEach(function(w){io.observe(w)});
+})();
+
+/* Registration Modal Controls & Google Apps Script Form */
+var registrationOverlay=$('registrationOverlay');
+var openRegistration=$('reg');
+var closeRegistration=$('closeRegistration');
+var registrationForm=$('registrationForm');
+var registrationStatus=$('registrationStatus');
+var regDomainSelect=$('regDomainSelect');
+var submitButton=registrationForm.querySelector('.registration-submit');
+
+function openRegWithDomain(val){
+  if(val&&regDomainSelect){
+    for(var i=0;i<regDomainSelect.options.length;i++){
+      if(regDomainSelect.options[i].value.toLowerCase()===val.toLowerCase()){
+        regDomainSelect.selectedIndex=i;break;
+      }
+    }
+  }
+  registrationStatus.textContent='';
+  registrationOverlay.classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+openRegistration.addEventListener('click',function(event){
+  event.preventDefault();
+  var activeFormVal=(D[cur]&&D[cur].formVal)?D[cur].formVal:'VLSI Engineering';
+  openRegWithDomain(activeFormVal);
+});
+
+(function(){
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var applyDomain=params.get('apply');
+    if(applyDomain)openRegWithDomain(applyDomain);
+  }catch(e){}
+})();
+
+function closeRegistrationPopup(){
+  registrationOverlay.classList.remove('active');
+  document.body.style.overflow='';
+}
+closeRegistration.addEventListener('click',closeRegistrationPopup);
+registrationOverlay.addEventListener('click',function(event){
+  if(event.target===registrationOverlay)closeRegistrationPopup();
+});
+document.addEventListener('keydown',function(event){
+  if(event.key==='Escape'&&registrationOverlay.classList.contains('active'))closeRegistrationPopup();
+});
+
+registrationForm.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!registrationForm.reportValidity())return;
+  var scriptURL='https://script.google.com/macros/s/AKfycbyFD0uoxyFypV6LvHAxRbX6gbYnPKKlR6HzdPWAsypIsnDwqkquCAAbNd6oHBP4vEbbgA/exec';
+  var formData=Object.fromEntries(new FormData(registrationForm).entries());
+  formData.consent=registrationForm.elements.consent.checked;
+  formData.submittedAt=new Date().toISOString();
+
+  submitButton.disabled=true;
+  submitButton.textContent='SUBMITTING...';
+  registrationStatus.textContent='';
+
+  try{
+    await fetch(scriptURL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(formData)
+    });
+    registrationStatus.textContent='Your application has been sent. Thank you for your interest!';
+    registrationStatus.style.color='#26733b';
+    registrationForm.reset();
+  }catch(error){
+    registrationStatus.textContent='Unable to send your application. Please try again.';
+    registrationStatus.style.color='#b00020';
+  }finally{
+    submitButton.disabled=false;
+    submitButton.innerHTML='SUBMIT APPLICATION <span>&rarr;</span>';
+  }
+});
+</script>
+</body>
+</html>
